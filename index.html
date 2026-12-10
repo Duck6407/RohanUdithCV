@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rohan Udith — C# / .NET Backend &amp; Frontend Engineer</title>
-  <meta name="description" content="Interactive engineering portfolio and CV of Rohan Udith — Backend Developer specializing in C# & .NET with strong Frontend Engineering skills." />
+  <title>Rohan Udith — Software Engineer (C# / .NET), Web &amp; Marketing, Custom PC Builds</title>
+  <meta name="description" content="Portfolio and CV of Rohan Udith — Website Development & Digital Marketing, Custom PC Builds (Workstations, Servers, Gaming & Work PCs), Backend C# / .NET Engineering, Networking, SCADA & Databases." />
 
   <!-- Developer Typography (Inter + JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,6 +29,7 @@
             cyanGlow: '#38BDF8',
             violetGlow: '#A78BFA',
             emeraldGlow: '#10B981',
+            amberGlow: '#F59E0B',
           },
         },
       },
@@ -59,7 +60,7 @@
       scroll-margin-top: 84px;
     }
 
-    /* Linear / Vercel Subtle Radial Mesh & Grid */
+    /* Subtle Linear / Vercel Radial Mesh & Grid */
     .grid-backdrop {
       background-image:
         linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
@@ -81,27 +82,16 @@
       will-change: transform;
     }
 
-    .layer-back {
-      transform: translateZ(-28px);
-    }
-
-    .layer-mid {
-      transform: translateZ(18px);
-    }
-
-    .layer-front {
-      transform: translateZ(54px);
-    }
-
-    .layer-peak {
-      transform: translateZ(78px);
-    }
+    .layer-back  { transform: translateZ(-28px); }
+    .layer-mid   { transform: translateZ(18px); }
+    .layer-front { transform: translateZ(54px); }
+    .layer-peak  { transform: translateZ(78px); }
 
     .iso-cube-wrap {
       width: 68px;
       height: 68px;
       transform-style: preserve-3d;
-      animation: spinCube 14s linear infinite;
+      animation: spinCube 15s linear infinite;
       will-change: transform;
     }
 
@@ -115,7 +105,7 @@
       align-items: center;
       justify-content: center;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       color: #E0F2FE;
       backface-visibility: visible;
@@ -138,14 +128,13 @@
        ============================================================ */
     .bento-card {
       position: relative;
-      background: rgba(17, 20, 27, 0.84);
+      background: rgba(17, 20, 27, 0.86);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
       overflow: hidden;
       transition: border-color 0.25s ease;
     }
 
-    /* Cursor-tracking inner spotlight */
     .bento-card::after {
       content: "";
       position: absolute;
@@ -163,7 +152,6 @@
       z-index: 1;
     }
 
-    /* Cursor-tracking glowing 1px border mask */
     .bento-card::before {
       content: "";
       position: absolute;
@@ -210,40 +198,13 @@
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
     }
 
-    /* Architecture packet animation */
-    @keyframes packetFlow {
-      0%   { stroke-dashoffset: 24; opacity: 0.35; }
-      50%  { opacity: 1; }
-      100% { stroke-dashoffset: 0; opacity: 0.35; }
-    }
-
-    .flow-active {
-      stroke-dasharray: 6 6;
-      animation: packetFlow 0.7s linear infinite;
-    }
-
-    /* Terminal blink */
-    @keyframes cursorBlink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-    .caret-blink {
-      animation: cursorBlink 1.1s steps(1) infinite;
-    }
-
-    /* Custom Scrollbars */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: #07080B; }
     ::-webkit-scrollbar-thumb { background: #232834; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #38BDF8; }
 
-    /* ============================================================
-       4. ACCESSIBILITY: REDUCED MOTION & TOUCH SIMPLIFICATION
-       ============================================================ */
     @media (prefers-reduced-motion: reduce) {
-      .iso-cube-wrap,
-      .flow-active,
-      .caret-blink {
+      .iso-cube-wrap {
         animation: none !important;
       }
       .hero-3d-stage,
@@ -261,21 +222,17 @@
       }
     }
 
-    /* ============================================================
-       5. PRINTABLE CV STYLESHEET (Download CV -> Save as PDF)
-       ============================================================ */
     @media print {
       @page { margin: 14mm; size: A4; }
       body {
         background: #ffffff !important;
         color: #111827 !important;
-        font-size: 11pt;
+        font-size: 10.5pt;
       }
       header,
       .no-print,
       #hero-3d-column,
-      #architecture-lab,
-      #project-modal-root {
+      #detail-modal-root {
         display: none !important;
       }
       .bento-card {
@@ -292,7 +249,7 @@
       .text-white, .text-slate-100, .text-slate-200, .text-slate-300, .text-slate-400 {
         color: #1f2937 !important;
       }
-      .text-cyan-400, .text-violet-400, .text-emerald-400 {
+      .text-cyanGlow, .text-violetGlow, .text-emeraldGlow, .text-amberGlow {
         color: #0369a1 !important;
       }
     }
@@ -303,27 +260,27 @@
   <!-- TOP RADIAL GLOW + ARCHITECTURAL GRID -->
   <div class="fixed inset-0 pointer-events-none z-0">
     <div class="absolute inset-0 grid-backdrop"></div>
-    <div class="absolute -top-44 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full bg-cyanGlow/10 blur-[140px]"></div>
+    <div class="absolute -top-44 left-1/2 -translate-x-1/2 w-[920px] h-[440px] rounded-full bg-cyanGlow/10 blur-[140px]"></div>
     <div class="absolute top-1/3 right-0 w-[440px] h-[440px] rounded-full bg-violetGlow/[0.06] blur-[150px]"></div>
   </div>
 
   <!-- STICKY NAVIGATION -->
-  <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-void/80 backdrop-blur-xl">
+  <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-void/85 backdrop-blur-xl">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyanGlow rounded-md">
         <span class="w-8 h-8 rounded-lg bg-card border border-white/15 flex items-center justify-center font-mono text-xs font-semibold text-cyanGlow group-hover:border-cyanGlow/60 transition-colors">
-          C#
+          RU
         </span>
         <span class="flex items-baseline gap-2">
           <span class="text-sm font-semibold tracking-tight text-white">Rohan Udith</span>
-          <span class="hidden sm:inline font-mono text-[11px] text-slate-400">/ backend &amp; ui</span>
+          <span class="hidden sm:inline font-mono text-[11px] text-slate-400">/ c# · web · hardware</span>
         </span>
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-slate-400" aria-label="Primary Navigation">
-        <a href="#bento" class="hover:text-white transition-colors">Experience &amp; Stack</a>
-        <a href="#projects" class="hover:text-white transition-colors">Systems</a>
-        <a href="#architecture-lab" class="hover:text-white transition-colors">API &amp; CLI</a>
+        <a href="#services" class="hover:text-white transition-colors">Services &amp; PC Builds</a>
+        <a href="#skills" class="hover:text-white transition-colors">Skills &amp; IDEs</a>
+        <a href="#experience" class="hover:text-white transition-colors">Experience</a>
         <a href="#contact" class="hover:text-white transition-colors">Contact</a>
       </nav>
 
@@ -338,159 +295,160 @@
           </svg>
           <span>Download CV</span>
         </button>
+
+        <button
+          type="button"
+          id="mobile-nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-menu"
+          aria-label="Toggle mobile menu"
+          class="md:hidden w-9 h-9 rounded-lg border border-white/15 bg-card flex items-center justify-center text-slate-300 hover:text-white"
+        >
+          ☰
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobile-nav-menu" class="hidden md:hidden border-t border-white/10 bg-panel/95 backdrop-blur-xl px-5 py-4 space-y-2.5 text-sm">
+      <a href="#services" class="mobile-nav-link block py-1.5 text-slate-300 hover:text-white">Services &amp; PC Builds</a>
+      <a href="#skills" class="mobile-nav-link block py-1.5 text-slate-300 hover:text-white">Skills &amp; IDEs</a>
+      <a href="#experience" class="mobile-nav-link block py-1.5 text-slate-300 hover:text-white">Work Experience</a>
+      <a href="#contact" class="mobile-nav-link block py-1.5 text-cyanGlow font-medium">Contact</a>
     </div>
   </header>
 
   <main id="top" class="relative z-10">
 
     <!-- ============================================================
-         SECTION 1: INTERACTIVE 3D HERO
+         SECTION 1: HERO (SKILLS & SERVICES FIRST + 3D CENTERPIECE)
          ============================================================ -->
     <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-14 pb-20 sm:pt-20 sm:pb-24 border-b border-white/[0.08]">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
 
-        <!-- Left Column: Positioning & Magnetic CTAs -->
-        <div class="lg:col-span-6 space-y-7">
+        <!-- Left Column -->
+        <div class="lg:col-span-6 space-y-6">
           <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-card border border-white/10 text-xs font-mono text-slate-300">
             <span class="relative flex h-2 w-2">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldGlow opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-emeraldGlow"></span>
             </span>
-            <span>C# / .NET Backend Architect · Frontend Engineer</span>
+            <span>C# / .NET Backend · Web &amp; Marketing · Custom PC Builds</span>
           </div>
 
-          <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-white leading-[1.07]">
-            Engineering resilient <span class="bg-gradient-to-r from-cyanGlow via-sky-200 to-violetGlow bg-clip-text text-transparent">C# backends</span> with 60fps frontend craft.
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-white leading-[1.07]">
+            Software engineering, <span class="bg-gradient-to-r from-cyanGlow via-sky-200 to-violetGlow bg-clip-text text-transparent">web growth</span> &amp; custom hardware built to perform.
           </h1>
 
           <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl">
-            I’m <strong class="text-slate-200 font-medium">Rohan Udith</strong>, a Software Developer building production enterprise platforms, industrial telemetry pipelines, and high-throughput APIs in <span class="text-slate-200 font-mono text-sm">.NET / C#</span>—paired with crisp, responsive TypeScript interfaces.
+            I’m <strong class="text-slate-200 font-medium">Rohan Udith</strong>—a Backend Software Developer specializing in <span class="text-slate-200 font-mono text-sm">C# / .NET</span> and commercial/industrial systems, alongside building <strong class="text-slate-200 font-medium">small-business websites paired with marketing campaigns</strong> and assembling <strong class="text-slate-200 font-medium">custom PCs</strong> for workstations, servers, gaming, and productivity.
           </p>
 
           <!-- Magnetic Action Bar -->
           <div class="flex flex-wrap items-center gap-3 pt-1 no-print">
-            <button
-              type="button"
-              id="hero-download-cv"
-              data-magnetic="0.28"
+            <a
+              href="#services"
+              data-magnetic="0.26"
               class="magnetic-btn inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-b from-white to-slate-200 text-void text-sm font-semibold shadow-lg shadow-cyanGlow/10"
             >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/>
-              </svg>
-              <span>Download CV (PDF)</span>
-            </button>
+              <span>Explore Services &amp; PC Builds</span>
+              <span>→</span>
+            </a>
+
+            <a
+              href="#skills"
+              data-magnetic="0.22"
+              class="magnetic-btn inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-card border border-white/15 text-slate-100 text-sm font-medium hover:border-cyanGlow/50"
+            >
+              <span>Technical Stack &amp; IDEs</span>
+            </a>
 
             <a
               href="https://www.linkedin.com/in/rohan-udith/"
               target="_blank"
               rel="noopener noreferrer"
-              data-magnetic="0.24"
-              class="magnetic-btn inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-card border border-white/15 text-slate-100 text-sm font-medium hover:border-cyanGlow/50"
-            >
-              <svg class="w-4 h-4 text-cyanGlow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-              </svg>
-              <span>LinkedIn</span>
-            </a>
-
-            <a
-              id="hero-github-link"
-              href="#architecture-lab"
-              data-magnetic="0.24"
+              data-magnetic="0.22"
               class="magnetic-btn inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-card border border-white/15 text-slate-100 text-sm font-medium hover:border-violetGlow/50"
             >
-              <svg class="w-4 h-4 text-violetGlow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
-              </svg>
-              <span>Inspect Live API &amp; CLI</span>
+              <span>LinkedIn ↗</span>
             </a>
           </div>
 
-          <!-- Quick Telemetry Metrics -->
+          <!-- Core Focus Pillars -->
           <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/[0.08] font-mono">
             <div>
-              <p class="text-[11px] uppercase tracking-wider text-slate-500">Primary Runtime</p>
-              <p class="text-sm sm:text-base font-semibold text-white mt-0.5">C# 12 · .NET 8</p>
+              <p class="text-[11px] uppercase tracking-wider text-slate-500">Web &amp; Growth</p>
+              <p class="text-xs sm:text-sm font-semibold text-emeraldGlow mt-0.5">Sites + Marketing</p>
             </div>
             <div>
-              <p class="text-[11px] uppercase tracking-wider text-slate-500">Frontend Craft</p>
-              <p class="text-sm sm:text-base font-semibold text-cyanGlow mt-0.5">TS · React · 60fps</p>
+              <p class="text-[11px] uppercase tracking-wider text-slate-500">Custom PCs</p>
+              <p class="text-xs sm:text-sm font-semibold text-amberGlow mt-0.5">Workstation · Server</p>
             </div>
             <div>
-              <p class="text-[11px] uppercase tracking-wider text-slate-500">Domain</p>
-              <p class="text-sm sm:text-base font-semibold text-slate-200 mt-0.5">Energy &amp; SCADA</p>
+              <p class="text-[11px] uppercase tracking-wider text-slate-500">Engineering</p>
+              <p class="text-xs sm:text-sm font-semibold text-cyanGlow mt-0.5">C# · .NET · SCADA</p>
             </div>
           </div>
         </div>
 
-        <!-- Right Column: Mouse-Reactive 3D Isometric Centerpiece -->
+        <!-- Right Column: Mouse-Reactive 3D Centerpiece -->
         <div id="hero-3d-column" class="lg:col-span-6 hero-3d-viewport">
           <div
             id="hero-3d-stage"
             class="hero-3d-stage relative w-full max-w-lg mx-auto aspect-[4/3] sm:aspect-[16/12] flex items-center justify-center select-none"
           >
-            <!-- Depth Layer -1: Glowing Isometric Blueprint Backing -->
             <div class="layer-back absolute inset-4 rounded-2xl border border-cyanGlow/20 bg-gradient-to-br from-cyanGlow/[0.07] via-panel to-violetGlow/[0.08] shadow-2xl">
               <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(rgba(56,189,248,0.35) 1px, transparent 1px); background-size: 18px 18px;"></div>
             </div>
 
-            <!-- Depth Layer 0: Core C# .NET Isometric Terminal Window -->
-            <div class="layer-mid relative w-[92%] rounded-2xl border border-white/15 bg-[#0B0D13]/95 backdrop-blur-xl shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85)] overflow-hidden">
+            <!-- Middle Layer: Capabilities Profile Card -->
+            <div class="layer-mid relative w-[93%] rounded-2xl border border-white/15 bg-[#0B0D13]/95 backdrop-blur-xl shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85)] overflow-hidden">
               <div class="px-4 py-2.5 border-b border-white/10 bg-white/[0.03] flex items-center justify-between">
                 <div class="flex items-center gap-1.5">
                   <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-emeraldGlow/80"></span>
                 </div>
-                <span class="font-mono text-[11px] text-slate-400">TelemetryPipeline.cs</span>
-                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-cyanGlow/15 text-cyanGlow border border-cyanGlow/25">.NET 8</span>
+                <span class="font-mono text-[11px] text-slate-400">CapabilitiesProfile.cs</span>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-cyanGlow/15 text-cyanGlow border border-cyanGlow/25">C# / .NET</span>
               </div>
 
-              <pre class="p-4 sm:p-5 font-mono text-[11px] sm:text-xs leading-relaxed text-slate-300 overflow-x-auto"><code><span class="text-violetGlow">public sealed class</span> <span class="text-cyanGlow">IngestionWorker</span>(
-    <span class="text-sky-300">ChannelReader&lt;TelemetryFrame&gt;</span> stream,
-    <span class="text-sky-300">IDbConnectionFactory</span> db) : <span class="text-emeraldGlow">BackgroundService</span>
-{
-    <span class="text-violetGlow">protected override async</span> <span class="text-sky-300">Task</span> ExecuteAsync(<span class="text-sky-300">CancellationToken</span> ct)
-    {
-        <span class="text-violetGlow">await foreach</span> (<span class="text-violetGlow">var</span> frame <span class="text-violetGlow">in</span> stream.ReadAllAsync(ct))
-        {
-            <span class="text-slate-500">// Zero-alloc span parse + batched upsert</span>
-            <span class="text-violetGlow">await</span> db.UpsertMeterSampleAsync(frame, ct);
-        }
-    }
-}</code></pre>
+              <pre class="p-4 sm:p-5 font-mono text-[11px] sm:text-xs leading-relaxed text-slate-300 overflow-x-auto"><code><span class="text-violetGlow">public sealed record</span> <span class="text-cyanGlow">RohanUdithCapabilities</span>(
+    <span class="text-sky-300">string</span> Backend = <span class="text-emeraldGlow">"C# / .NET / ASP.NET Core"</span>,
+    <span class="text-sky-300">string</span> WebGrowth = <span class="text-emeraldGlow">"Business Websites + Marketing"</span>,
+    <span class="text-sky-300">string</span> Hardware = <span class="text-emeraldGlow">"Workstations, Servers &amp; Rigs"</span>,
+    <span class="text-sky-300">string</span> Systems = <span class="text-emeraldGlow">"SCADA, Networking &amp; Security"</span>,
+    <span class="text-sky-300">string[]</span> IDEs = [<span class="text-amberGlow">"VS"</span>, <span class="text-amberGlow">"VS Code"</span>, <span class="text-amberGlow">"JetBrains"</span>, <span class="text-amberGlow">"NetBeans"</span>]
+);</code></pre>
 
               <div class="px-4 py-2.5 border-t border-white/10 bg-white/[0.02] flex items-center justify-between font-mono text-[11px]">
                 <span class="text-emeraldGlow flex items-center gap-1.5">
                   <span class="w-1.5 h-1.5 rounded-full bg-emeraldGlow"></span>
-                  0 allocations · 60fps stream
+                  Software · Web &amp; Marketing · Custom Hardware
                 </span>
-                <span class="text-slate-400" id="hero-tilt-readout">rx: 0.0° ry: 0.0°</span>
+                <span class="text-slate-400" id="hero-tilt-readout">rx: 4.0° ry: -6.0°</span>
               </div>
             </div>
 
-            <!-- Depth Layer +1: Floating Procedural CSS 3D Cube -->
+            <!-- Procedural Rotating 3D Cube -->
             <div class="layer-front hidden sm:block absolute -top-3 right-3 sm:right-5 pointer-events-none" aria-hidden="true">
               <div class="iso-cube-wrap">
-                <div class="iso-cube-face face-front">C# 12</div>
-                <div class="iso-cube-face face-back">.NET 8</div>
-                <div class="iso-cube-face face-right">API</div>
-                <div class="iso-cube-face face-left">SQL</div>
-                <div class="iso-cube-face face-top">TS</div>
-                <div class="iso-cube-face face-bottom">UI</div>
+                <div class="iso-cube-face face-front">C#</div>
+                <div class="iso-cube-face face-back">.NET</div>
+                <div class="iso-cube-face face-right">WEB</div>
+                <div class="iso-cube-face face-left">MKTG</div>
+                <div class="iso-cube-face face-top">PC</div>
+                <div class="iso-cube-face face-bottom">IDE</div>
               </div>
             </div>
 
-            <!-- Depth Layer +2: Floating Frontend / Latency Pill -->
+            <!-- Floating Credentials Pill -->
             <div class="layer-peak absolute -bottom-3 left-4 sm:left-6 px-3.5 py-2 rounded-xl border border-white/15 bg-card/95 backdrop-blur-md shadow-xl flex items-center gap-3">
               <span class="w-2 h-2 rounded-full bg-cyanGlow"></span>
               <div class="font-mono text-[11px]">
-                <span class="text-slate-400">API P99:</span>
-                <span class="text-white font-semibold ml-1">4.2ms</span>
+                <span class="text-white font-semibold">UJ Cybersecurity</span>
                 <span class="text-slate-500 mx-1.5">|</span>
-                <span class="text-violetGlow">GPU Composited UI</span>
+                <span class="text-violetGlow">Visual Studio · JetBrains · VS Code</span>
               </div>
             </div>
           </div>
@@ -500,510 +458,893 @@
     </section>
 
     <!-- ============================================================
-         SECTION 2: BENTO-GRID EXPERIENCE, SKILLS & SYSTEMS
+         SECTION 2: PRIMARY OFFERINGS & INTERACTIVE SERVICE / PC BUILD SELECTOR
          ============================================================ -->
-    <section id="bento" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 border-b border-white/[0.08]">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+    <section id="services" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 border-b border-white/[0.08]">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
         <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-cyanGlow mb-2">01 // Engineering Profile</p>
-          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white">Experience, Stack &amp; Architecture</h2>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-cyanGlow mb-2">01 // Core Offerings &amp; Interactive Selector</p>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white">What I Build &amp; Deliver</h2>
+          <p class="text-sm sm:text-base text-slate-400 mt-2 max-w-2xl">
+            Toggle an offering below to inspect what is included and jump straight to <span class="font-mono text-slate-200">#contact</span> with your inquiry pre-filled.
+          </p>
         </div>
-        <p class="text-xs font-mono text-slate-400">Move cursor across cards for live spotlight border-tracking</p>
       </div>
 
-      <!-- BENTO GRID (Cursor-tracked --mouse-x / --mouse-y) -->
-      <div id="bento-grid" class="bento-grid grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
-
-        <!-- Bento 1: Work Experience (7 Cols) -->
-        <article class="bento-card md:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
+      <!-- Highlight Bento Cards for the 3 Core Offerings -->
+      <div class="bento-grid grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+        <article class="bento-card p-6 flex flex-col justify-between">
           <div class="bento-content">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyanGlow px-2.5 py-1 rounded-md bg-cyanGlow/10 border border-cyanGlow/20">
-                Current Role · Experience
-              </span>
-              <span class="font-mono text-xs text-slate-400">South Africa · Industrial &amp; Energy Tech</span>
-            </div>
-
-            <div class="space-y-5">
-              <div class="border-l-2 border-cyanGlow/60 pl-4">
-                <div class="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 class="text-lg sm:text-xl font-semibold text-white">Software Developer — PAS Automation Services (PAS-SA)</h3>
-                  <span class="font-mono text-xs text-emeraldGlow">Active</span>
-                </div>
-                <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-                  Building and scaling full-stack industrial, compliance, and energy-analytics software across the PAS-SA ecosystem, including the <strong class="text-slate-200 font-medium">eazyEPC</strong> commercial building energy performance platform, SCADA/telemetry integrations, and energy system modelling workflows.
-                </p>
-                <ul class="mt-3.5 space-y-1.5 text-xs sm:text-sm text-slate-300 font-mono">
-                  <li class="flex items-start gap-2"><span class="text-cyanGlow">→</span><span>Architected C# / .NET backend services, REST APIs, and automated document/compliance pipelines.</span></li>
-                  <li class="flex items-start gap-2"><span class="text-cyanGlow">→</span><span>Contributed to SCADA &amp; real-time monitoring integrations (Rapid SCADA / industrial telemetry).</span></li>
-                  <li class="flex items-start gap-2"><span class="text-cyanGlow">→</span><span>Collaborated on open energy modelling ecosystems (PyPSA Meets Earth Lab 2025 acknowledgement).</span></li>
-                </ul>
-              </div>
-
-              <div class="pt-3 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
-                <span>Full chronological history &amp; endorsements hosted on LinkedIn</span>
-                <a href="https://www.linkedin.com/in/rohan-udith/" target="_blank" rel="noopener noreferrer" class="font-mono text-cyanGlow hover:underline inline-flex items-center gap-1">
-                  <span>linkedin.com/in/rohan-udith</span>
-                  <span>↗</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Bento 2: C# / .NET Backend Core (5 Cols) -->
-        <article class="bento-card md:col-span-5 p-6 sm:p-7 flex flex-col justify-between">
-          <div class="bento-content">
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-violetGlow px-2.5 py-1 rounded-md bg-violetGlow/10 border border-violetGlow/20">
-                Primary Specialty
-              </span>
-              <span class="font-mono text-xs text-slate-400">Backend &amp; Data</span>
-            </div>
-
-            <h3 class="text-lg font-semibold text-white mb-2">C# &amp; .NET Ecosystem</h3>
-            <p class="text-sm text-slate-400 leading-relaxed mb-5">
-              Designing maintainable APIs, concurrent background workers, and low-latency SQL data layers with strict type safety and clean domain boundaries.
+            <span class="font-mono text-[10px] uppercase tracking-wider text-emeraldGlow px-2.5 py-1 rounded bg-emeraldGlow/10 border border-emeraldGlow/20">
+              Web &amp; Growth
+            </span>
+            <h3 class="text-lg font-semibold text-white mt-4 mb-2">Website Development &amp; Digital Marketing</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Building fast, responsive websites for small businesses paired with practical marketing campaigns—combining technical web skills with marketing experience developed since a young age.
             </p>
-
-            <div id="backend-skills-grid" class="flex flex-wrap gap-2"></div>
           </div>
         </article>
 
-        <!-- Bento 3: Frontend Engineering Craft (5 Cols) -->
-        <article class="bento-card md:col-span-5 p-6 sm:p-7 flex flex-col justify-between">
+        <article class="bento-card p-6 flex flex-col justify-between">
           <div class="bento-content">
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-emeraldGlow px-2.5 py-1 rounded-md bg-emeraldGlow/10 border border-emeraldGlow/20">
-                Secondary Strength
-              </span>
-              <span class="font-mono text-xs text-slate-400">UI &amp; Motion</span>
-            </div>
-
-            <h3 class="text-lg font-semibold text-white mb-2">Frontend Engineering</h3>
-            <p class="text-sm text-slate-400 leading-relaxed mb-5">
-              Bridging backend APIs directly to responsive, accessible interfaces—focused on zero-jank 60fps rendering, state predictability, and clean design systems.
+            <span class="font-mono text-[10px] uppercase tracking-wider text-amberGlow px-2.5 py-1 rounded bg-amberGlow/10 border border-amberGlow/20">
+              Custom Hardware
+            </span>
+            <h3 class="text-lg font-semibold text-white mt-4 mb-2">Custom PC Builds &amp; Hardware Solutions</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Designing, assembling, and selling custom PCs tailored precisely to the buyer’s workload—spanning high-compute Workstations, dedicated Servers, Gaming PCs, and Work/Productivity PCs.
             </p>
-
-            <div id="frontend-skills-grid" class="flex flex-wrap gap-2 mb-5"></div>
-
-            <div class="rounded-xl bg-void/80 border border-white/10 p-3 font-mono text-[11px] flex items-center justify-between">
-              <span class="text-slate-400">Render Budget</span>
-              <span class="text-emeraldGlow" id="fps-meter">60 FPS · transform/opacity only</span>
-            </div>
           </div>
         </article>
 
-        <!-- Bento 4: Interactive Systems & Engineering Pillars (7 Cols) -->
-        <article class="bento-card md:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
+        <article class="bento-card p-6 flex flex-col justify-between">
           <div class="bento-content">
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-slate-300 px-2.5 py-1 rounded-md bg-white/5 border border-white/10">
-                Engineering Discipline
-              </span>
-              <span class="font-mono text-xs text-slate-400">End-to-End Ownership</span>
-            </div>
-
-            <h3 class="text-lg font-semibold text-white mb-4">How I Architect Full-Stack Systems</h3>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              <div class="rounded-xl bg-void/70 border border-white/[0.07] p-4">
-                <p class="font-mono text-xs text-cyanGlow mb-1.5">01. Contract-First APIs</p>
-                <p class="text-xs text-slate-400 leading-relaxed">OpenAPI schemas, strongly-typed C# DTOs, and predictable ProblemDetails error contracts consumed cleanly by TypeScript clients.</p>
-              </div>
-              <div class="rounded-xl bg-void/70 border border-white/[0.07] p-4">
-                <p class="font-mono text-xs text-violetGlow mb-1.5">02. Async Concurrency</p>
-                <p class="text-xs text-slate-400 leading-relaxed">Leveraging <code class="text-slate-200">Channel&lt;T&gt;</code>, <code class="text-slate-200">IHostedService</code>, and <code class="text-slate-200">CancellationToken</code> propagation for non-blocking telemetry &amp; batch jobs.</p>
-              </div>
-              <div class="rounded-xl bg-void/70 border border-white/[0.07] p-4">
-                <p class="font-mono text-xs text-emeraldGlow mb-1.5">03. Tactile Interfaces</p>
-                <p class="text-xs text-slate-400 leading-relaxed">Real-time streaming charts, optimistic UI updates, keyboard-first workflows, and hardware-accelerated CSS motion.</p>
-              </div>
-            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-cyanGlow px-2.5 py-1 rounded bg-cyanGlow/10 border border-cyanGlow/20">
+              Software Engineering
+            </span>
+            <h3 class="text-lg font-semibold text-white mt-4 mb-2">Backend C# / .NET &amp; Industrial Systems</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Developing reliable backend software, APIs, SCADA-integrated environments, and network-aware commercial/industrial applications backed by strong networking &amp; cybersecurity foundations.
+            </p>
           </div>
         </article>
       </div>
 
-      <!-- ============================================================
-           FEATURED PROJECTS (SPRING TILT + SHARED-ELEMENT FLIP MODAL)
-           ============================================================ -->
-      <div id="projects" class="mt-14 pt-4">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+      <!-- Interactive Service & PC Build Selector -->
+      <div class="rounded-2xl border border-white/10 bg-card/85 p-5 sm:p-7 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-white/10 mb-6">
           <div>
-            <p class="font-mono text-xs uppercase tracking-[0.2em] text-violetGlow mb-2">02 // Selected Systems</p>
-            <h3 class="text-xl sm:text-3xl font-bold tracking-tight text-white">Case Studies &amp; Production Builds</h3>
+            <p class="font-mono text-xs uppercase tracking-wider text-cyanGlow">Interactive Service &amp; PC Build Selector</p>
+            <p class="text-xs text-slate-400 mt-0.5">Choose a service track (and PC profile if applicable) to pre-fill your contact inquiry.</p>
           </div>
-          <p class="text-xs font-mono text-slate-400">Click any project card for a shared-element architecture deep dive</p>
+          <span id="selector-active-pill" class="font-mono text-xs px-3 py-1 rounded-full bg-void border border-cyanGlow/30 text-cyanGlow">
+            Selected: Custom Website + Marketing
+          </span>
         </div>
 
-        <div id="projects-container" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+        <!-- Main Offering Tabs -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6" role="tablist" aria-label="Primary Service Tracks">
+          <button type="button" data-offering="web" role="tab" aria-selected="true" class="offering-tab text-left p-4 rounded-xl border transition-all">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-emeraldGlow block mb-1">Small Business Growth</span>
+            <span class="text-sm font-semibold text-white">Custom Website + Marketing</span>
+          </button>
+          <button type="button" data-offering="pc" role="tab" aria-selected="false" class="offering-tab text-left p-4 rounded-xl border transition-all">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-amberGlow block mb-1">Tailored Hardware</span>
+            <span class="text-sm font-semibold text-white">Custom PC Build</span>
+          </button>
+          <button type="button" data-offering="software" role="tab" aria-selected="false" class="offering-tab text-left p-4 rounded-xl border transition-all">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-cyanGlow block mb-1">C# / .NET &amp; Systems</span>
+            <span class="text-sm font-semibold text-white">Software / Backend Engineering</span>
+          </button>
+        </div>
+
+        <!-- Sub-Selector for Custom PC Build Types (Shown when Custom PC Build is active) -->
+        <div id="pc-sub-selector" class="hidden mb-6 p-4 rounded-xl bg-void border border-amberGlow/25">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-amberGlow mb-3">Select Custom PC Build Category:</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="radiogroup" aria-label="PC Build Type">
+            <button type="button" data-pc-type="Workstation" class="pc-type-btn px-3 py-2.5 rounded-lg border font-mono text-xs text-left transition-all"></button>
+            <button type="button" data-pc-type="Server" class="pc-type-btn px-3 py-2.5 rounded-lg border font-mono text-xs text-left transition-all"></button>
+            <button type="button" data-pc-type="Gaming PC" class="pc-type-btn px-3 py-2.5 rounded-lg border font-mono text-xs text-left transition-all"></button>
+            <button type="button" data-pc-type="Work / Productivity PC" class="pc-type-btn px-3 py-2.5 rounded-lg border font-mono text-xs text-left transition-all"></button>
+          </div>
+        </div>
+
+        <!-- Deliverables Output + Scroll to #contact CTA -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8 space-y-4">
+            <h3 id="offering-title" class="text-xl sm:text-2xl font-bold text-white"></h3>
+            <p id="offering-desc" class="text-sm sm:text-base text-slate-400 leading-relaxed"></p>
+            <div class="rounded-xl bg-void border border-white/10 p-4">
+              <p class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-3">What I Deliver</p>
+              <ul id="offering-deliverables" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-200"></ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 rounded-xl bg-void border border-white/10 p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-wider text-cyanGlow mb-2">Ready to Start?</p>
+              <p id="offering-cta-note" class="text-xs sm:text-sm text-slate-400 leading-relaxed"></p>
+            </div>
+            <button
+              type="button"
+              id="jump-to-contact-btn"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white text-void text-sm font-semibold hover:bg-slate-200 transition-colors"
+            >
+              <span>Inquire About This</span>
+              <span>↓</span>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ============================================================
-         SECTION 3: INTERACTIVE ARCHITECTURE & CLI TERMINAL LAB
+         SECTION 3: INTERACTIVE SKILLS & IDE TOOLKIT EXPLORER
          ============================================================ -->
-    <section id="architecture-lab" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 border-b border-white/[0.08] no-print">
-      <div class="mb-10">
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-emeraldGlow mb-2">03 // Interactive Runtime Preview</p>
-        <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-3">Backend Request Simulator &amp; CLI</h2>
-        <p class="text-sm sm:text-base text-slate-400 max-w-2xl">
-          Trigger simulated <span class="font-mono text-slate-200">ASP.NET Core</span> API routes to inspect node routing and payloads, or query my CV interactively using the command terminal.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-
-        <!-- Left: Interactive API Simulator + SVG System Node Map -->
-        <div class="lg:col-span-7 rounded-2xl border border-white/10 bg-card/85 p-5 sm:p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10 mb-5">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-cyanGlow"></span>
-                <span class="font-mono text-xs font-semibold text-white">ASP.NET Core Pipeline Simulator</span>
-              </div>
-              <label class="inline-flex items-center gap-2 font-mono text-xs text-slate-400 cursor-pointer select-none">
-                <input type="checkbox" id="sim-cache-toggle" checked class="accent-cyan-400 rounded" />
-                <span>Redis Cache Enabled</span>
-              </label>
-            </div>
-
-            <!-- Endpoint Trigger Buttons -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-5" id="api-endpoint-btns">
-              <button type="button" data-endpoint="epc" class="api-btn text-left p-3 rounded-xl border transition-all font-mono">
-                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emeraldGlow/15 text-emeraldGlow">GET</span>
-                <span class="block text-xs text-white mt-1.5 truncate">/api/epc/rating/842</span>
-              </button>
-              <button type="button" data-endpoint="telemetry" class="api-btn text-left p-3 rounded-xl border transition-all font-mono">
-                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-cyanGlow/15 text-cyanGlow">POST</span>
-                <span class="block text-xs text-white mt-1.5 truncate">/api/telemetry/batch</span>
-              </button>
-              <button type="button" data-endpoint="grid" class="api-btn text-left p-3 rounded-xl border transition-all font-mono">
-                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-violetGlow/15 text-violetGlow">GET</span>
-                <span class="block text-xs text-white mt-1.5 truncate">/api/energy/dispatch</span>
-              </button>
-            </div>
-
-            <!-- Live SVG System Architecture Node Map -->
-            <div class="rounded-xl bg-void border border-white/10 p-4 mb-5">
-              <svg viewBox="0 0 640 120" class="w-full h-auto" role="img" aria-label="Interactive backend request flow diagram from Client UI to ASP.NET Core Gateway, C# Domain Service, and PostgreSQL or Redis">
-                <!-- Connector Lines -->
-                <line id="edge-ui-api" x1="115" y1="60" x2="215" y2="60" stroke="#334155" stroke-width="2" />
-                <line id="edge-api-svc" x1="335" y1="60" x2="425" y2="60" stroke="#334155" stroke-width="2" />
-                <line id="edge-svc-cache" x1="485" y1="42" x2="540" y2="30" stroke="#334155" stroke-width="2" />
-                <line id="edge-svc-db" x1="485" y1="78" x2="540" y2="90" stroke="#334155" stroke-width="2" />
-
-                <!-- Node 1: Frontend -->
-                <rect x="12" y="34" width="106" height="52" rx="8" fill="#11141B" stroke="#38BDF8" stroke-opacity="0.45"/>
-                <text x="65" y="56" text-anchor="middle" fill="#F4F5F7" font-size="11" font-family="JetBrains Mono, monospace">React / TS UI</text>
-                <text x="65" y="72" text-anchor="middle" fill="#8A93A6" font-size="9.5" font-family="JetBrains Mono, monospace">HTTPS + JSON</text>
-
-                <!-- Node 2: ASP.NET Core -->
-                <rect x="215" y="30" width="122" height="60" rx="8" fill="#11141B" stroke="#A78BFA" stroke-opacity="0.65"/>
-                <text x="276" y="55" text-anchor="middle" fill="#F4F5F7" font-size="11" font-family="JetBrains Mono, monospace">ASP.NET Core 8</text>
-                <text x="276" y="72" text-anchor="middle" fill="#A78BFA" font-size="9.5" font-family="JetBrains Mono, monospace">Auth + Minimal API</text>
-
-                <!-- Node 3: C# Service -->
-                <rect x="425" y="34" width="88" height="52" rx="8" fill="#11141B" stroke="#38BDF8" stroke-opacity="0.5"/>
-                <text x="469" y="56" text-anchor="middle" fill="#F4F5F7" font-size="11" font-family="JetBrains Mono, monospace">C# Handler</text>
-                <text x="469" y="72" text-anchor="middle" fill="#38BDF8" font-size="9.5" font-family="JetBrains Mono, monospace">MediatR / Async</text>
-
-                <!-- Node 4A: Redis -->
-                <rect id="node-redis" x="538" y="10" width="90" height="38" rx="7" fill="#11141B" stroke="#10B981" stroke-opacity="0.5"/>
-                <text x="583" y="33" text-anchor="middle" fill="#10B981" font-size="10.5" font-family="JetBrains Mono, monospace">Redis Cache</text>
-
-                <!-- Node 4B: PostgreSQL -->
-                <rect id="node-sql" x="538" y="72" width="90" height="38" rx="7" fill="#11141B" stroke="#38BDF8" stroke-opacity="0.45"/>
-                <text x="583" y="95" text-anchor="middle" fill="#F4F5F7" font-size="10.5" font-family="JetBrains Mono, monospace">SQL / Postgres</text>
-              </svg>
-            </div>
-          </div>
-
-          <!-- JSON Response Viewer -->
-          <div class="rounded-xl bg-void border border-white/10 overflow-hidden">
-            <div class="px-4 py-2 border-b border-white/10 bg-white/[0.02] flex items-center justify-between font-mono text-[11px]">
-              <span id="sim-status-badge" class="text-emeraldGlow font-semibold">HTTP 200 OK</span>
-              <span id="sim-latency-badge" class="text-slate-400">3.8 ms · X-Cache: HIT</span>
-            </div>
-            <pre id="sim-response-output" class="p-4 font-mono text-xs text-slate-300 overflow-x-auto leading-relaxed max-h-52"></pre>
-          </div>
-        </div>
-
-        <!-- Right: Interactive CLI Command Terminal -->
-        <div class="lg:col-span-5 rounded-2xl border border-white/10 bg-[#0A0C10] flex flex-col overflow-hidden shadow-2xl">
-          <div class="px-4 py-3 border-b border-white/10 bg-white/[0.03] flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
-              <span class="font-mono text-xs text-slate-300">rohan@portfolio:~</span>
-            </div>
-            <span class="font-mono text-[11px] text-slate-500">Interactive CLI · Type &amp; Enter</span>
-          </div>
-
-          <!-- Quick-Run Chips -->
-          <div class="px-4 py-2.5 border-b border-white/[0.06] bg-white/[0.015] flex flex-wrap gap-1.5 font-mono text-[11px]">
-            <button type="button" data-cli-cmd="help" class="cli-chip px-2 py-1 rounded bg-white/5 hover:bg-white/10 text-slate-300 transition-colors">help</button>
-            <button type="button" data-cli-cmd="skills" class="cli-chip px-2 py-1 rounded bg-white/5 hover:bg-cyanGlow/15 text-cyanGlow transition-colors">skills</button>
-            <button type="button" data-cli-cmd="experience" class="cli-chip px-2 py-1 rounded bg-white/5 hover:bg-violetGlow/15 text-violetGlow transition-colors">experience</button>
-            <button type="button" data-cli-cmd="projects" class="cli-chip px-2 py-1 rounded bg-white/5 hover:bg-white/10 text-slate-300 transition-colors">projects</button>
-            <button type="button" data-cli-cmd="contact" class="cli-chip px-2 py-1 rounded bg-white/5 hover:bg-emeraldGlow/15 text-emeraldGlow transition-colors">contact</button>
-            <button type="button" data-cli-cmd="clear" class="cli-chip px-2 py-1 rounded bg-white/5 hover:bg-white/10 text-slate-400 transition-colors">clear</button>
-          </div>
-
-          <!-- Terminal Output Buffer -->
-          <div id="cli-output" class="flex-1 p-4 font-mono text-xs leading-relaxed text-slate-300 overflow-y-auto space-y-3 min-h-[280px] max-h-[380px]" aria-live="polite"></div>
-
-          <!-- Terminal Input Form -->
-          <form id="cli-form" class="px-4 py-3 border-t border-white/10 bg-void/90 flex items-center gap-2 font-mono text-xs">
-            <span class="text-emeraldGlow shrink-0">rohan@dev:~$</span>
-            <input
-              type="text"
-              id="cli-input"
-              autocomplete="off"
-              spellcheck="false"
-              aria-label="Interactive terminal command input"
-              placeholder="try 'skills', 'experience', 'contact'..."
-              class="w-full bg-transparent text-white placeholder:text-slate-600 focus:outline-none"
-            />
-            <span class="w-1.5 h-4 bg-cyanGlow caret-blink shrink-0"></span>
-          </form>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SECTION 4: CONTACT & PRINTABLE CV FOOTER
-         ============================================================ -->
-    <section id="contact" class="max-w-7xl mx-auto px-5 sm:px-8 py-20">
-      <div class="rounded-2xl border border-white/10 bg-gradient-to-br from-card via-panel to-void p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-        <div class="max-w-xl">
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-cyanGlow mb-2">04 // Connect</p>
-          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-3">
-            Let’s build resilient systems together.
-          </h2>
-          <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
-            Open to backend engineering, C# / .NET architecture, and full-stack product roles. Connect directly on LinkedIn or export a clean print-ready PDF copy of this CV.
+    <section id="skills" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 border-b border-white/[0.08]">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-violetGlow mb-2">02 // Interactive Skills &amp; Toolkit Explorer</p>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white">Technical Stack, Databases, Networking &amp; IDEs</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1.5">
+            Filter by skill domain or click any domain card to inspect tools and capabilities.
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3 no-print">
-          <a
-            href="https://www.linkedin.com/in/rohan-udith/"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-magnetic="0.25"
-            class="magnetic-btn inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-void text-sm font-semibold hover:bg-slate-200"
-          >
-            <span>Connect on LinkedIn</span>
-            <span>↗</span>
-          </a>
+        <!-- Skill Domain Filter Tabs -->
+        <div class="flex flex-wrap gap-2 no-print" id="skill-filters" role="tablist" aria-label="Filter skill domains">
+          <button type="button" data-skill-filter="All" role="tab" aria-selected="true" class="skill-filter-pill px-3 py-1.5 rounded-lg font-mono text-xs transition-colors"></button>
+          <button type="button" data-skill-filter="Backend & C#" role="tab" aria-selected="false" class="skill-filter-pill px-3 py-1.5 rounded-lg font-mono text-xs transition-colors"></button>
+          <button type="button" data-skill-filter="Web Dev & Marketing" role="tab" aria-selected="false" class="skill-filter-pill px-3 py-1.5 rounded-lg font-mono text-xs transition-colors"></button>
+          <button type="button" data-skill-filter="Custom PC Builds" role="tab" aria-selected="false" class="skill-filter-pill px-3 py-1.5 rounded-lg font-mono text-xs transition-colors"></button>
+          <button type="button" data-skill-filter="Networking, SCADA & Databases" role="tab" aria-selected="false" class="skill-filter-pill px-3 py-1.5 rounded-lg font-mono text-xs transition-colors"></button>
+          <button type="button" data-skill-filter="IDEs & Dev Tools" role="tab" aria-selected="false" class="skill-filter-pill px-3 py-1.5 rounded-lg font-mono text-xs transition-colors"></button>
+        </div>
+      </div>
 
-          <button
-            type="button"
-            id="copy-json-cv-btn"
-            data-magnetic="0.22"
-            class="magnetic-btn inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-card border border-white/15 text-slate-200 text-sm font-medium hover:border-cyanGlow/50"
-          >
-            <span id="copy-json-label">Copy JSON Resume</span>
-          </button>
+      <!-- Bento Grid of Filterable Skill Domain Cards -->
+      <div id="skills-bento-grid" class="bento-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
 
-          <button
-            type="button"
-            id="footer-print-cv"
-            data-magnetic="0.22"
-            class="magnetic-btn inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-card border border-white/15 text-slate-200 text-sm font-medium hover:border-violetGlow/50"
-          >
-            <span>Print / Save PDF</span>
-          </button>
+    <!-- ============================================================
+         SECTION 4: CONCISE WORK EXPERIENCE TIMELINE & EDUCATION
+         ============================================================ -->
+    <section id="experience" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 border-b border-white/[0.08]">
+      <div class="mb-10">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-emeraldGlow mb-2">03 // Career History &amp; Education</p>
+        <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-2">Work Experience &amp; Foundations</h2>
+        <p class="text-sm text-slate-400 max-w-2xl">
+          Concise overview of professional software engineering experience and academic background. Click any milestone card for a high-level summary.
+        </p>
+      </div>
+
+      <div class="bento-grid grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- Experience Timeline Cards (8 Cols) -->
+        <div class="lg:col-span-8 space-y-4" id="experience-timeline"></div>
+
+        <!-- Education & Background Card (4 Cols) -->
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          <article class="bento-card p-6 flex-1 flex flex-col justify-between">
+            <div class="bento-content">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-violetGlow px-2.5 py-1 rounded bg-violetGlow/10 border border-violetGlow/20">
+                  Education
+                </span>
+                <span class="w-9 h-9 rounded-lg bg-void border border-violetGlow/30 flex items-center justify-center font-mono text-xs font-bold text-violetGlow">
+                  UJ
+                </span>
+              </div>
+              <h3 class="text-lg font-semibold text-white mb-1.5">University of Johannesburg (UJ)</h3>
+              <p class="font-mono text-xs text-cyanGlow mb-3">Cybersecurity Studies</p>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                Studied Cybersecurity at the University of Johannesburg, building practical grounding in network security, system hardening, and security-aware software development.
+              </p>
+            </div>
+            <div class="bento-content pt-4 mt-5 border-t border-white/[0.08] font-mono text-xs text-slate-400">
+              Security &amp; Network Foundations
+            </div>
+          </article>
+
+          <article class="bento-card p-6">
+            <div class="bento-content">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-emeraldGlow px-2.5 py-1 rounded bg-emeraldGlow/10 border border-emeraldGlow/20">
+                Early Background
+              </span>
+              <h3 class="text-base font-semibold text-white mt-3 mb-1.5">Marketing &amp; Hardware From a Young Age</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Years of hands-on experience running digital marketing campaigns alongside designing, building, and selling custom PCs for diverse computing needs.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 5: #CONTACT ANCHOR SECTION
+         ============================================================ -->
+    <section id="contact" class="max-w-7xl mx-auto px-5 sm:px-8 py-20">
+      <div class="rounded-2xl border border-white/10 bg-gradient-to-br from-card via-panel to-void p-7 sm:p-11 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <div class="lg:col-span-5 space-y-5">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-cyanGlow">04 // Contact</p>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+            Start a Conversation.
+          </h2>
+          <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+            Looking for a small-business website and marketing campaign, a custom workstation/server/gaming PC, or a C# / .NET backend developer? Select your inquiry type or message me directly on LinkedIn.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1 no-print">
+            <a
+              href="https://www.linkedin.com/in/rohan-udith/"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnetic="0.25"
+              class="magnetic-btn inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-void text-sm font-semibold hover:bg-slate-200"
+            >
+              <span>Connect on LinkedIn</span>
+              <span>↗</span>
+            </a>
+
+            <button
+              type="button"
+              id="footer-print-cv"
+              data-magnetic="0.22"
+              class="magnetic-btn inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-card border border-white/15 text-slate-200 text-sm font-medium hover:border-cyanGlow/50"
+            >
+              <span>Print / Save PDF CV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Contact Inquiry Form / Pre-Filled Brief -->
+        <div class="lg:col-span-7 rounded-xl bg-void border border-white/10 p-5 sm:p-6 space-y-4 no-print">
+          <form id="contact-form" class="space-y-4" novalidate>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+              <span class="font-mono text-xs text-cyanGlow">Inquiry Builder</span>
+              <span id="contact-prefill-badge" class="hidden font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emeraldGlow/15 text-emeraldGlow border border-emeraldGlow/30">
+                Pre-filled from Selector
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contact-name" class="block font-mono text-xs text-slate-300 mb-1.5">Your Name</label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  placeholder="Enter your name"
+                  class="w-full rounded-lg bg-panel border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-cyanGlow/60"
+                />
+              </div>
+
+              <div>
+                <label for="contact-inquiry-type" class="block font-mono text-xs text-slate-300 mb-1.5">Inquiry Type</label>
+                <select
+                  id="contact-inquiry-type"
+                  class="w-full rounded-lg bg-panel border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyanGlow/60"
+                >
+                  <option value="Custom Website + Marketing">Custom Website + Marketing</option>
+                  <option value="Custom PC Build — Workstation">Custom PC Build — Workstation</option>
+                  <option value="Custom PC Build — Server">Custom PC Build — Server</option>
+                  <option value="Custom PC Build — Gaming PC">Custom PC Build — Gaming PC</option>
+                  <option value="Custom PC Build — Work / Productivity PC">Custom PC Build — Work / Productivity PC</option>
+                  <option value="Software / Backend Engineering (C# / .NET)">Software / Backend Engineering (C# / .NET)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="contact-brief-textarea" class="block font-mono text-xs text-slate-300 mb-1.5">Message / Requirements</label>
+              <textarea
+                id="contact-brief-textarea"
+                rows="4"
+                class="w-full rounded-lg bg-panel border border-white/10 p-3.5 font-mono text-xs text-slate-200 leading-relaxed focus:outline-none focus:border-cyanGlow/60 resize-y"
+              >Hi Rohan, I came across your portfolio and would like to connect regarding a Custom Website + Marketing project.</textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <button
+                type="button"
+                id="copy-brief-btn"
+                class="px-4 py-2.5 rounded-lg bg-card border border-white/15 font-mono text-xs text-slate-200 hover:border-cyanGlow/50 transition-colors"
+              >
+                Copy Message for LinkedIn
+              </button>
+
+              <button
+                type="submit"
+                class="px-5 py-2.5 rounded-lg bg-white text-void text-xs sm:text-sm font-semibold hover:bg-slate-200 transition-colors"
+              >
+                Prepare &amp; Open LinkedIn ↗
+              </button>
+            </div>
+          </form>
+
+          <div id="contact-status-msg" class="hidden rounded-lg bg-emeraldGlow/10 border border-emeraldGlow/30 px-4 py-3 font-mono text-xs text-emeraldGlow" role="status"></div>
         </div>
       </div>
 
       <footer class="mt-12 pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-slate-500">
-        <p>Rohan Udith · Backend Engineer (C# / .NET) &amp; Frontend Developer</p>
-        <p>Zero paid assets · Procedural 3D &amp; SVG · GPU-composited motion</p>
+        <p>Rohan Udith · Backend C# / .NET · Web &amp; Marketing · Custom PC Builds</p>
+        <p>UJ Cybersecurity · Visual Studio · VS Code · JetBrains · NetBeans</p>
       </footer>
     </section>
   </main>
 
   <!-- ============================================================
-       SHARED-ELEMENT FLIP MODAL FOR PROJECT DETAILS
+       SHARED-ELEMENT FLIP MODAL (SKILLS & EXPERIENCE MILESTONES)
        ============================================================ -->
-  <div id="project-modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div id="project-modal-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-md opacity-0 transition-opacity duration-300"></div>
+  <div id="detail-modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="detail-modal-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-md opacity-0 transition-opacity duration-300"></div>
 
     <div
-      id="project-modal-panel"
+      id="detail-modal-panel"
       class="relative z-10 w-full max-w-2xl rounded-2xl border border-white/15 bg-card shadow-[0_32px_90px_rgba(0,0,0,0.85)] overflow-hidden will-change-transform"
     >
       <div class="px-6 py-4 border-b border-white/10 bg-white/[0.02] flex items-center justify-between gap-4">
         <div>
-          <span id="modal-tag" class="font-mono text-[11px] uppercase tracking-wider text-cyanGlow">C# .NET · Architecture</span>
-          <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-white mt-0.5">Project Title</h3>
+          <span id="modal-tag" class="font-mono text-[11px] uppercase tracking-wider text-cyanGlow">Domain</span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-white mt-0.5">Title</h3>
         </div>
         <button
           type="button"
           id="close-modal-btn"
-          aria-label="Close project modal"
+          aria-label="Close modal"
           class="w-9 h-9 rounded-lg border border-white/15 bg-void text-slate-400 hover:text-white hover:border-cyanGlow/50 flex items-center justify-center transition-colors"
         >
           ✕
         </button>
       </div>
 
-      <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+      <div class="p-6 space-y-5 max-h-[78vh] overflow-y-auto">
         <p id="modal-summary" class="text-sm sm:text-base text-slate-300 leading-relaxed"></p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="rounded-xl bg-void border border-white/10 p-4">
-            <h4 class="font-mono text-xs uppercase tracking-wider text-cyanGlow mb-2.5">Backend C# / .NET</h4>
-            <ul id="modal-backend-list" class="space-y-1.5 text-xs sm:text-sm text-slate-300"></ul>
+            <h4 id="modal-col1-title" class="font-mono text-xs uppercase tracking-wider text-cyanGlow mb-2.5">Focus Areas</h4>
+            <ul id="modal-col1-list" class="space-y-1.5 text-xs sm:text-sm text-slate-300"></ul>
           </div>
           <div class="rounded-xl bg-void border border-white/10 p-4">
-            <h4 class="font-mono text-xs uppercase tracking-wider text-violetGlow mb-2.5">Frontend &amp; UX</h4>
-            <ul id="modal-frontend-list" class="space-y-1.5 text-xs sm:text-sm text-slate-300"></ul>
+            <h4 id="modal-col2-title" class="font-mono text-xs uppercase tracking-wider text-violetGlow mb-2.5">Capabilities</h4>
+            <ul id="modal-col2-list" class="space-y-1.5 text-xs sm:text-sm text-slate-300"></ul>
           </div>
         </div>
 
         <div>
-          <h4 class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-2">Stack &amp; Patterns</h4>
-          <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+          <h4 id="modal-pills-title" class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-2">Tools &amp; Keywords</h4>
+          <div id="modal-pills" class="flex flex-wrap gap-2"></div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ============================================================
-       MODULAR SINGLE-PASS JAVASCRIPT ENGINE
+       CLEAN MODULAR VANILLA JS
        ============================================================ -->
   <script>
     (function () {
       'use strict';
 
-      /* ----------------------------------------------------------
-         CENTRALIZED PROFILE DATA (Edit here to sync LinkedIn CV)
-      ---------------------------------------------------------- */
-      const PROFILE_DATA = {
-        name: 'Rohan Udith',
-        role: 'Backend Developer (C# / .NET) & Frontend Engineer',
-        location: 'South Africa',
-        linkedin: 'https://www.linkedin.com/in/rohan-udith/',
-        company: 'PAS Automation Services (PAS-SA)',
-        backendSkills: [
-          'C# 12', '.NET 8', 'ASP.NET Core', 'Minimal APIs', 'Entity Framework Core',
-          'Dapper', 'PostgreSQL', 'SQL Server', 'Redis', 'LINQ',
-          'BackgroundService', 'SignalR / WebSockets', 'Docker', 'xUnit'
-        ],
-        frontendSkills: [
-          'TypeScript', 'React', 'Tailwind CSS', 'HTML5 Canvas & SVG',
-          'CSS 3D & GPU Motion', 'REST / OpenAPI Clients', 'State Architecture',
-          'Responsive & Accessible UI'
-        ],
-        projects: [
-          {
-            id: 'eazyepc-core',
-            tag: 'Enterprise Platform · PAS-SA',
-            title: 'eazyEPC Compliance & Workflow Engine',
-            metric: 'POPIA-Compliant · Multi-Role',
-            shortDesc: 'Energy Performance Certificate (EPC) calculation, accreditation workflows, and automated certificate pipelines built in the PAS-SA platform suite.',
-            summary: 'Contributed as Software Developer within PAS-SA on the eazyEPC enterprise platform—supporting building energy data aggregation, token/billing workflows, assessor QA reviews, and certificate generation.',
-            backendPoints: [
-              'C# / ASP.NET Core domain services enforcing strict role-based authorization and audit trails.',
-              'Structured energy consumption calculation pipelines & relational SQL persistence.',
-              'Automated document generation and validation rules aligned with SANAS/SANEDI standards.'
-            ],
-            frontendPoints: [
-              'Multi-step building energy intake forms with client-side validation and clean error states.',
-              'Interactive compliance dashboards surfacing A–G building efficiency benchmarks.',
-              'Responsive portal layout tuned for assessors, facility managers, and training sessions.'
-            ],
-            stack: ['C#', '.NET', 'ASP.NET Core', 'SQL', 'TypeScript', 'REST APIs']
-          },
-          {
-            id: 'scada-telemetry',
-            tag: 'Industrial Telemetry · Rapid SCADA',
-            title: 'High-Throughput Telemetry & SCADA Bridge',
-            metric: '60fps Live Stream · Async',
-            shortDesc: 'Concurrent C# worker services ingesting industrial sensor streams and pushing live status updates to lightweight web monitoring dashboards.',
-            summary: 'Engineered backend ingestion and real-time visualization patterns bridging industrial automation protocols (SCADA) with responsive web interfaces.',
-            backendPoints: [
-              'Non-blocking producer/consumer pipelines using System.Threading.Channels.',
-              'Batched time-series writes to minimize database lock contention during sensor bursts.',
-              'WebSocket / SignalR fan-out layer delivering sub-second alarm and tag updates.'
-            ],
-            frontendPoints: [
-              'RequestAnimationFrame-synchronized SVG & Canvas telemetry gauges with zero layout thrash.',
-              'Live threshold alert indicators and keyboard-accessible operator controls.',
-              'Dark-mode control-room visual hierarchy inspired by Linear and Vercel.'
-            ],
-            stack: ['C# 12', 'Channels', 'SignalR', 'PostgreSQL', 'React', 'SVG / Canvas']
-          },
-          {
-            id: 'energy-lab',
-            tag: 'Energy Modelling · PyPSA Ecosystem',
-            title: 'Grid Scenario Runner & Analytics UI',
-            metric: 'Async Job Queue · Data Viz',
-            shortDesc: 'Job-orchestrated backend API wrapping energy network scenario runs with clean interactive result exploration on the frontend.',
-            summary: 'Inspired by open energy system modelling work (acknowledged in PyPSA Meets Earth Lab 2025 alongside PAS-SA), pairing asynchronous compute orchestration with browser-based scenario comparison.',
-            backendPoints: [
-              'Asynchronous job dispatch & status polling endpoints in ASP.NET Core.',
-              'Redis-backed result caching to eliminate redundant heavy scenario recalculations.',
-              'Clean DTO mapping separating raw solver output from frontend chart series.'
-            ],
-            frontendPoints: [
-              'Interactive scenario comparison panels with instant metric diffing.',
-              'Lightweight client-side rendering without bulky charting dependencies.',
-              'Exportable summaries and clean responsive layout across desktop and tablet.'
-            ],
-            stack: ['C#', '.NET 8', 'Redis', 'BackgroundService', 'TypeScript', 'Tailwind CSS']
-          }
-        ]
-      };
-
+      const LINKEDIN_URL = 'https://www.linkedin.com/in/rohan-udith/';
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const isTouchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
       /* ----------------------------------------------------------
-         1. RENDER BENTO SKILLS & PROJECT CARDS
+         1. MOBILE MENU
       ---------------------------------------------------------- */
-      function renderSkillPills(containerId, items, accentClass) {
-        const el = document.getElementById(containerId);
-        if (!el) return;
-        el.innerHTML = items
-          .map(
-            (skill) =>
-              `<span class="px-2.5 py-1 rounded-md bg-void/90 border border-white/10 font-mono text-xs text-slate-200 hover:${accentClass} transition-colors">${skill}</span>`
-          )
-          .join('');
+      const mobileToggle = document.getElementById('mobile-nav-toggle');
+      const mobileMenu = document.getElementById('mobile-nav-menu');
+      if (mobileToggle && mobileMenu) {
+        mobileToggle.addEventListener('click', () => {
+          const open = !mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', open);
+          mobileToggle.setAttribute('aria-expanded', String(!open));
+        });
+        mobileMenu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
       }
 
-      renderSkillPills('backend-skills-grid', PROFILE_DATA.backendSkills, 'border-cyanGlow/50');
-      renderSkillPills('frontend-skills-grid', PROFILE_DATA.frontendSkills, 'border-violetGlow/50');
+      /* ----------------------------------------------------------
+         2. INTERACTIVE SERVICE & PC BUILD SELECTOR -> #CONTACT
+      ---------------------------------------------------------- */
+      const offeringsData = {
+        web: {
+          inquiryOption: 'Custom Website + Marketing',
+          pill: 'Selected: Custom Website + Marketing',
+          title: 'Small Business Website Development & Marketing Campaigns',
+          desc: 'Pairing clean, modern web engineering with marketing fundamentals learned and practiced from a young age—built to help small businesses establish trust online and convert real customer enquiries.',
+          deliverables: [
+            'Custom responsive website (HTML, CSS, JS / TypeScript)',
+            'Clear service layout & mobile-first user experience',
+            'Digital marketing campaign planning & launch support',
+            'Conversion-focused messaging & call-to-action structure',
+            'Fast static or modern web deployment setup',
+            'Direct collaboration without bloated agency layers'
+          ],
+          ctaNote: 'Ready to launch a new website or pair your business site with a targeted marketing campaign? Jump straight to the inquiry form below.'
+        },
+        pc: {
+          inquiryOptionPrefix: 'Custom PC Build — ',
+          title: 'Custom PC Builds & Hardware Specification',
+          desc: 'Designing, building, and selling custom computers matched strictly to your workload—ensuring balanced thermals, compatible components, clean assembly, and dependable performance.',
+          pcTypes: {
+            Workstation: {
+              pill: 'Selected: Custom PC Build (Workstation)',
+              desc: 'High-compute custom workstations built for software engineering, heavy multitasking, content workflows, and demanding technical applications.',
+              deliverables: [
+                'Multi-core processor & stable motherboard VRM pairing',
+                'High-capacity RAM & fast NVMe storage configuration',
+                'Sustained cooling, quiet airflow & quality power supply',
+                'Clean assembly, cable management & thermal stress testing',
+                'OS, drivers & workstation environment setup',
+                'Direct guidance on upgrade paths & component value'
+              ],
+              ctaNote: 'Share your primary workstation software and budget range to configure a tailored parts list.'
+            },
+            Server: {
+              pill: 'Selected: Custom PC Build (Server)',
+              desc: 'Dedicated custom server builds configured for office workloads, local hosting, virtualization, backups, and reliable continuous operation.',
+              deliverables: [
+                'Reliable multi-core compute & generous memory headroom',
+                'Redundant or high-endurance storage configuration',
+                'Cooling & PSU selection geared for continuous uptime',
+                'Network interface & local subnet setup support',
+                'OS / hypervisor installation & stability validation',
+                'Scalable chassis & practical internal layout'
+              ],
+              ctaNote: 'Let me know what services or team size your server needs to support so we can spec the right hardware.'
+            },
+            'Gaming PC': {
+              pill: 'Selected: Custom PC Build (Gaming PC)',
+              desc: 'Custom gaming rigs engineered for smooth frame rates, strong GPU/CPU balance, clean aesthetics, and cool, quiet operation.',
+              deliverables: [
+                'GPU & CPU matched to your target resolution & refresh rate',
+                'Fast NVMe game library storage & responsive memory',
+                'Airflow-focused chassis & neat cable routing',
+                'BIOS tuning, driver installation & benchmark stability check',
+                'Zero mismatched bottlenecks or wasted budget',
+                'Ready-to-play handover with clean OS setup'
+              ],
+              ctaNote: 'Tell me the games you play, target resolution, and budget so we can spec the best-value build.'
+            },
+            'Work / Productivity PC': {
+              pill: 'Selected: Custom PC Build (Work / Productivity PC)',
+              desc: 'Fast, quiet, and dependable office and work-from-home desktops built to outlast off-the-shelf retail machines.',
+              deliverables: [
+                'Snappy multi-tasking processor & fast SSD boot drive',
+                'Multi-monitor output support for desk productivity',
+                'Quiet cooling & compact or standard desktop footprint',
+                'Clean OS setup free from unnecessary bloatware',
+                'Networking & peripheral readiness out of the box',
+                'Easy future RAM or storage expandability'
+              ],
+              ctaNote: 'Looking for a reliable single desk PC or multiple office units? Click below to send your requirements.'
+            }
+          }
+        },
+        software: {
+          inquiryOption: 'Software / Backend Engineering (C# / .NET)',
+          pill: 'Selected: Software / Backend Engineering',
+          title: 'Backend C# / .NET & Commercial / Industrial Software',
+          desc: 'Building dependable backend services, APIs, SCADA-integrated applications, and network-aware software grounded in real-world commercial and industrial experience.',
+          deliverables: [
+            'C# & .NET / ASP.NET Core backend services and APIs',
+            'Commercial & industrial monitoring software integration',
+            'SCADA-connected systems & operational workflows',
+            'Network-aware client-server & remote connectivity design',
+            'Security-conscious architecture (UJ Cybersecurity background)',
+            'Clean, maintainable code built in Visual Studio & JetBrains IDEs'
+          ],
+          ctaNote: 'Looking for backend engineering expertise or systems consultation? Pre-fill the contact inquiry below.'
+        }
+      };
 
-      const projectsContainer = document.getElementById('projects-container');
-      if (projectsContainer) {
-        projectsContainer.innerHTML = PROFILE_DATA.projects
+      let activeOffering = 'web';
+      let activePcType = 'Workstation';
+
+      function renderOfferingSelector() {
+        document.querySelectorAll('.offering-tab').forEach((tab) => {
+          const active = tab.dataset.offering === activeOffering;
+          tab.setAttribute('aria-selected', String(active));
+          tab.className = `offering-tab text-left p-4 rounded-xl border transition-all ${
+            active
+              ? 'bg-void border-cyanGlow/60 shadow-lg shadow-cyanGlow/10'
+              : 'bg-void/50 border-white/10 hover:border-white/25'
+          }`;
+        });
+
+        const pcSubEl = document.getElementById('pc-sub-selector');
+        const offering = offeringsData[activeOffering];
+
+        if (activeOffering === 'pc') {
+          pcSubEl.classList.remove('hidden');
+          document.querySelectorAll('.pc-type-btn').forEach((btn) => {
+            const typeName = btn.dataset.pcType;
+            btn.textContent = typeName;
+            const active = typeName === activePcType;
+            btn.setAttribute('aria-checked', String(active));
+            btn.className = `pc-type-btn px-3 py-2.5 rounded-lg border font-mono text-xs text-left transition-all ${
+              active
+                ? 'bg-card border-amberGlow text-white font-semibold'
+                : 'bg-panel border-white/10 text-slate-400 hover:text-white hover:border-white/25'
+            }`;
+          });
+
+          const pcSpec = offering.pcTypes[activePcType];
+          document.getElementById('selector-active-pill').textContent = pcSpec.pill;
+          document.getElementById('offering-title').textContent = `${offering.title} — ${activePcType}`;
+          document.getElementById('offering-desc').textContent = pcSpec.desc;
+          document.getElementById('offering-cta-note').textContent = pcSpec.ctaNote;
+          document.getElementById('offering-deliverables').innerHTML = pcSpec.deliverables
+            .map((d) => `<li class="flex items-start gap-2"><span class="text-amberGlow font-mono">✓</span><span>${d}</span></li>`)
+            .join('');
+        } else {
+          pcSubEl.classList.add('hidden');
+          document.getElementById('selector-active-pill').textContent = offering.pill;
+          document.getElementById('offering-title').textContent = offering.title;
+          document.getElementById('offering-desc').textContent = offering.desc;
+          document.getElementById('offering-cta-note').textContent = offering.ctaNote;
+          document.getElementById('offering-deliverables').innerHTML = offering.deliverables
+            .map((d) => `<li class="flex items-start gap-2"><span class="text-cyanGlow font-mono">✓</span><span>${d}</span></li>`)
+            .join('');
+        }
+      }
+
+      document.querySelectorAll('.offering-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeOffering = tab.dataset.offering;
+          renderOfferingSelector();
+        });
+      });
+
+      document.querySelectorAll('.pc-type-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePcType = btn.dataset.pcType;
+          renderOfferingSelector();
+        });
+      });
+
+      const jumpContactBtn = document.getElementById('jump-to-contact-btn');
+      const inquirySelect = document.getElementById('contact-inquiry-type');
+      const briefTextarea = document.getElementById('contact-brief-textarea');
+      const prefillBadge = document.getElementById('contact-prefill-badge');
+
+      if (jumpContactBtn && inquirySelect && briefTextarea) {
+        jumpContactBtn.addEventListener('click', () => {
+          const selectedValue =
+            activeOffering === 'pc'
+              ? `Custom PC Build — ${activePcType}`
+              : offeringsData[activeOffering].inquiryOption;
+
+          inquirySelect.value = selectedValue;
+          briefTextarea.value = `Hi Rohan, I am reaching out regarding: ${selectedValue}.\n\nDetails / requirements:\n`;
+          if (prefillBadge) prefillBadge.classList.remove('hidden');
+
+          document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+          setTimeout(() => {
+            const nameInput = document.getElementById('contact-name');
+            if (nameInput) nameInput.focus({ preventScroll: true });
+          }, 450);
+        });
+      }
+
+      /* ----------------------------------------------------------
+         3. INTERACTIVE SKILLS & TOOLKIT EXPLORER
+         (NOTE: Databases listed strictly as standalone tools)
+      ---------------------------------------------------------- */
+      const skillDomains = [
+        {
+          id: 'backend-csharp',
+          category: 'Backend & C#',
+          tag: 'Languages & Backend',
+          accent: 'text-cyanGlow',
+          title: 'C#, .NET & Backend Engineering',
+          shortDesc: 'Core specialization in C#, .NET / ASP.NET Core, backend service architecture, and commercial & industrial software.',
+          tools: ['C#', '.NET / ASP.NET Core', 'Backend Engineering', 'Commercial & Industrial Software'],
+          modalSummary: 'Building structured, maintainable backend software in C# and .NET for commercial and industrial environments—focused on reliability, clean separation of concerns, and clear APIs.',
+          col1Title: 'Backend Capabilities',
+          col2Title: 'Engineering Standards',
+          col1Points: [
+            'Designing C# / ASP.NET Core backend services, REST APIs, and business logic layers.',
+            'Structured request validation, role-based workflows, and predictable error handling.',
+            'Reliable data processing and background service execution.'
+          ],
+          col2Points: [
+            'Clean modular architecture built for long-term maintenance.',
+            'Commercial and industrial software dependability across distributed deployments.',
+            'Seamless integration between backend services and frontend interfaces.'
+          ]
+        },
+        {
+          id: 'web-marketing',
+          category: 'Web Dev & Marketing',
+          tag: 'Web & Growth',
+          accent: 'text-emeraldGlow',
+          title: 'Website Development & Digital Marketing',
+          shortDesc: 'Small-business websites engineered with HTML, CSS, JavaScript/TypeScript paired with marketing campaigns developed since a young age.',
+          tools: ['HTML', 'CSS', 'JavaScript / TypeScript', 'Small Business Web', 'Digital Marketing Campaigns'],
+          modalSummary: 'Combining clean frontend web development with practical marketing experience gained from a young age—delivering responsive small-business websites designed to drive measurable customer growth.',
+          col1Title: 'Web Development',
+          col2Title: 'Marketing & Growth',
+          col1Points: [
+            'Responsive, fast-loading websites using HTML, CSS, JavaScript, and TypeScript.',
+            'Clean UI layout, mobile usability, and accessible interactive components.',
+            'Tailored small-business web solutions built without bloated templates.'
+          ],
+          col2Points: [
+            'Marketing campaign strategy and execution practiced from an early age.',
+            'Landing page structure aligned directly with ad and outreach campaigns.',
+            'Clear positioning and conversion paths for small business owners.'
+          ]
+        },
+        {
+          id: 'custom-pc-builds',
+          category: 'Custom PC Builds',
+          tag: 'Custom Hardware',
+          accent: 'text-amberGlow',
+          title: 'Custom PCs (Workstations, Servers & Rigs)',
+          shortDesc: 'Designing, building, and selling custom Workstations, Servers, Gaming PCs, and Work/Productivity PCs tailored to exact requirements.',
+          tools: ['Workstations', 'Servers', 'Gaming PCs', 'Work / Productivity PCs', 'Hardware Assembly'],
+          modalSummary: 'End-to-end hardware specification, assembly, testing, and sales of custom PCs across professional workstations, dedicated servers, gaming builds, and everyday productivity desktops.',
+          col1Title: 'Build Categories',
+          col2Title: 'Assembly & Testing',
+          col1Points: [
+            'Workstations & Servers tuned for heavy compute, storage, and continuous operation.',
+            'Gaming PCs balanced for GPU/CPU performance and smooth frame rates.',
+            'Work & Productivity PCs built for speed, quiet acoustics, and longevity.'
+          ],
+          col2Points: [
+            'Careful component matching to eliminate bottlenecks and wasted spend.',
+            'Clean internal cable management, airflow optimization, and BIOS tuning.',
+            'OS installation, network setup, and stability stress testing prior to handover.'
+          ]
+        },
+        {
+          id: 'databases-general',
+          category: 'Networking, SCADA & Databases',
+          tag: 'General Database Skills',
+          accent: 'text-cyanGlow',
+          title: 'Databases & Data Stores',
+          shortDesc: 'Standalone technical proficiency across relational, document, and time-series database engines.',
+          tools: ['PostgreSQL', 'MongoDB', 'InfluxDB', 'SQL'],
+          modalSummary: 'General database skillset covering relational SQL engines, document databases, and time-series data stores—selecting the appropriate data model for transactional, document, or metric workloads.',
+          col1Title: 'Database Engines',
+          col2Title: 'General Capabilities',
+          col1Points: [
+            'PostgreSQL — Relational database management and ACID transactions.',
+            'SQL — Structured querying, schema modeling, indexing, and joins.',
+            'MongoDB — Document-oriented NoSQL data storage and flexible schemas.',
+            'InfluxDB — Time-series database storage and time-windowed querying.'
+          ],
+          col2Points: [
+            'Understanding strengths and trade-offs across relational, document, and time-series stores.',
+            'Schema design, query optimization, and data integrity practices.',
+            'Integrating database layers cleanly into C# / .NET applications.'
+          ]
+        },
+        {
+          id: 'networking-scada-security',
+          category: 'Networking, SCADA & Databases',
+          tag: 'Networking, SCADA & Security',
+          accent: 'text-violetGlow',
+          title: 'Networking, SCADA Systems & UJ Cybersecurity',
+          shortDesc: 'Computer networking (routing, subnets, troubleshooting), extensive SCADA software experience, and Cybersecurity studies at UJ.',
+          tools: ['Computer Networking', 'SCADA Systems', 'Subnets & Routing', 'UJ Cybersecurity'],
+          modalSummary: 'Strong understanding of computer networking alongside extensive hands-on SCADA experience and formal Cybersecurity studies at the University of Johannesburg (UJ).',
+          col1Title: 'Networking & Security',
+          col2Title: 'SCADA & Systems',
+          col1Points: [
+            'IP addressing, subnets, routing, and internal vs. remote network architecture.',
+            'Client-server connectivity troubleshooting and firewall/port awareness.',
+            'Cybersecurity principles studied at the University of Johannesburg (UJ).'
+          ],
+          col2Points: [
+            'Extensive hands-on experience working with SCADA systems and monitoring software.',
+            'Bridging field-level operational software with reliable backend communication.',
+            'Troubleshooting connectivity across distributed commercial/industrial sites.'
+          ]
+        },
+        {
+          id: 'ides-dev-tools',
+          category: 'IDEs & Dev Tools',
+          tag: 'Development Environments',
+          accent: 'text-emeraldGlow',
+          title: 'IDEs & Engineering Toolkit',
+          shortDesc: 'Daily proficiency across Visual Studio, Visual Studio Code, JetBrains IDEs, and Apache NetBeans for multi-language engineering.',
+          tools: ['Visual Studio', 'Visual Studio Code', 'JetBrains IDEs', 'Apache NetBeans'],
+          modalSummary: 'Comfortable and productive across industry-standard integrated development environments—leveraging deep debugging, profiling, refactoring, and build tooling across C#, web, and multi-stack workflows.',
+          col1Title: 'Primary IDEs',
+          col2Title: 'Workflow Mastery',
+          col1Points: [
+            'Visual Studio — Full-featured .NET / C# solution debugging, profiling, and architecture.',
+            'JetBrains IDEs — Deep code inspection, refactoring, and multi-language productivity.',
+            'Visual Studio Code — Lightweight web, TypeScript, config, and fast scripting workflows.',
+            'Apache NetBeans — Structured Java / web / cross-platform project development.'
+          ],
+          col2Points: [
+            'Breakpoint debugging, call-stack inspection, and live diagnostics.',
+            'Git version control integration, clean diffing, and branch workflows.',
+            'Adapting rapidly across teams and tooling standards.'
+          ]
+        }
+      ];
+
+      let activeSkillFilter = 'All';
+      const skillsGrid = document.getElementById('skills-bento-grid');
+
+      function renderSkillFilterPills() {
+        document.querySelectorAll('.skill-filter-pill').forEach((btn) => {
+          const cat = btn.dataset.skillFilter;
+          btn.textContent = cat;
+          const active = cat === activeSkillFilter;
+          btn.setAttribute('aria-selected', String(active));
+          btn.className = `skill-filter-pill px-3 py-1.5 rounded-lg font-mono text-xs transition-colors ${
+            active
+              ? 'bg-white text-void font-semibold'
+              : 'bg-card border border-white/10 text-slate-400 hover:text-white hover:border-white/25'
+          }`;
+        });
+      }
+
+      function renderSkillsGrid() {
+        if (!skillsGrid) return;
+        const list =
+          activeSkillFilter === 'All'
+            ? skillDomains
+            : skillDomains.filter((d) => d.category === activeSkillFilter);
+
+        skillsGrid.innerHTML = list
           .map(
-            (p) => `
+            (item) => `
               <article
                 class="tilt-card bento-card p-6 cursor-pointer flex flex-col justify-between group"
-                data-project-id="${p.id}"
+                data-modal-type="skill"
+                data-modal-id="${item.id}"
                 tabindex="0"
                 role="button"
-                aria-label="Inspect ${p.title} architecture"
+                aria-label="Inspect ${item.title} details"
               >
                 <div class="bento-content">
                   <div class="flex items-center justify-between gap-2 mb-4">
-                    <span class="font-mono text-[10px] uppercase tracking-wider text-cyanGlow">${p.tag}</span>
-                    <span class="font-mono text-[10px] text-slate-400 px-2 py-0.5 rounded bg-void border border-white/10">${p.metric}</span>
+                    <span class="font-mono text-[10px] uppercase tracking-wider ${item.accent}">${item.tag}</span>
+                    <span class="font-mono text-[10px] text-slate-500">Skill Domain</span>
                   </div>
-                  <h4 class="text-lg font-semibold text-white group-hover:text-cyanGlow transition-colors mb-2">${p.title}</h4>
-                  <p class="text-sm text-slate-400 leading-relaxed mb-5">${p.shortDesc}</p>
+                  <h3 class="text-lg font-semibold text-white group-hover:text-cyanGlow transition-colors mb-2">${item.title}</h3>
+                  <p class="text-sm text-slate-400 leading-relaxed mb-5">${item.shortDesc}</p>
                 </div>
-                <div class="bento-content pt-4 border-t border-white/[0.08] flex items-center justify-between gap-2">
+
+                <div class="bento-content pt-4 border-t border-white/[0.08] space-y-3">
                   <div class="flex flex-wrap gap-1.5">
-                    ${p.stack.slice(0, 3).map((s) => `<span class="font-mono text-[10px] text-slate-300 bg-white/5 px-2 py-0.5 rounded">${s}</span>`).join('')}
+                    ${item.tools.map((t) => `<span class="font-mono text-[11px] text-slate-200 bg-void border border-white/10 px-2 py-0.5 rounded">${t}</span>`).join('')}
                   </div>
-                  <span class="font-mono text-xs text-cyanGlow group-hover:translate-x-0.5 transition-transform">Inspect →</span>
+                  <div class="flex justify-end">
+                    <span class="font-mono text-xs ${item.accent} group-hover:translate-x-0.5 transition-transform">Explore →</span>
+                  </div>
+                </div>
+              </article>
+            `
+          )
+          .join('');
+
+        refreshInteractiveCards();
+      }
+
+      document.querySelectorAll('.skill-filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeSkillFilter = btn.dataset.skillFilter;
+          renderSkillFilterPills();
+          renderSkillsGrid();
+        });
+      });
+
+      /* ----------------------------------------------------------
+         4. CONCISE WORK EXPERIENCE TIMELINE (NO PROPRIETARY DETAILS)
+      ---------------------------------------------------------- */
+      const experienceMilestones = [
+        {
+          id: 'exp-eazyepc',
+          company: 'PAS Automation Services (PAS-SA)',
+          role: 'Backend Software Developer — eazyEPC',
+          period: 'Career Milestone',
+          shortDesc: 'Core developer responsible for building the eazyEPC software platform—supporting commercial building energy workflows and compliance-focused backend services.',
+          modalTag: 'PAS-SA · Work Experience',
+          modalTitle: 'Backend Software Developer — eazyEPC',
+          modalSummary: 'Served as a core software developer on the eazyEPC platform under PAS-SA, building and maintaining backend services that support commercial energy assessment workflows and platform operations.',
+          col1Title: 'Role & Responsibilities',
+          col2Title: 'Scope of Contribution',
+          col1Points: [
+            'Core developer responsible for building key backend functionality for the eazyEPC software.',
+            'Implemented server-side business logic, structured workflows, and user/role support.',
+            'Delivered maintainable C# / .NET backend components supporting platform reliability.'
+          ],
+          col2Points: [
+            'Energy data processing and structured assessment workflows.',
+            'Billing and token workflow support within the platform.',
+            'Quality assurance and compliance-oriented validation flows.'
+          ],
+          pills: ['PAS-SA', 'eazyEPC', 'Backend Software Developer', 'C# / .NET', 'Workflow Systems']
+        },
+        {
+          id: 'exp-ups-hospital',
+          company: 'PAS Automation Services (PAS-SA)',
+          role: 'Nationwide Hospital Group UPS Monitoring & Analytics Deployment',
+          period: 'Career Milestone',
+          shortDesc: 'Deployed a nationwide Uninterruptible Power Supply (UPS) system for a major hospital group—centralizing UPS health monitoring, asset/status tracking, telemetry, and analytics in a single system.',
+          modalTag: 'PAS-SA · Work Experience',
+          modalTitle: 'Nationwide Hospital Group UPS Platform',
+          modalSummary: 'Contributed to the nationwide deployment of a centralized Uninterruptible Power Supply (UPS) monitoring and analytics platform for a major hospital group, unifying visibility across distributed facilities.',
+          col1Title: 'Role & Responsibilities',
+          col2Title: 'Platform Outcomes',
+          col1Points: [
+            'Supported deployment and backend integration of a nationwide UPS monitoring system.',
+            'Centralized UPS health monitoring, operational status tracking, and site telemetry.',
+            'Worked across networked hospital environments to ensure dependable centralized reporting.'
+          ],
+          col2Points: [
+            'Unified multi-site UPS asset and status visibility in one system.',
+            'Centralized health telemetry and operational analytics for technical teams.',
+            'Built for reliability in critical commercial/healthcare environments.'
+          ],
+          pills: ['PAS-SA', 'Nationwide Deployment', 'UPS Monitoring', 'Telemetry & Analytics', 'Asset Tracking']
+        },
+        {
+          id: 'exp-scada-industrial',
+          company: 'PAS Automation Services (PAS-SA)',
+          role: 'SCADA Systems & Commercial / Industrial Software',
+          period: 'Ongoing Hands-On Experience',
+          shortDesc: 'Extensive hands-on experience working with SCADA systems and commercial/industrial control and monitoring software across networked environments.',
+          modalTag: 'PAS-SA · Work Experience',
+          modalTitle: 'SCADA & Industrial / Commercial Software',
+          modalSummary: 'Hands-on software and systems experience working with SCADA platforms and commercial/industrial control and monitoring software across networked sites.',
+          col1Title: 'Practical Experience',
+          col2Title: 'Operational Strengths',
+          col1Points: [
+            'Extensive work with SCADA environments and industrial/commercial monitoring software.',
+            'Connecting software systems with field telemetry and operational monitoring tools.',
+            'Troubleshooting connectivity across local and remote networked deployments.'
+          ],
+          col2Points: [
+            'Bridging operational industrial software requirements with clean software engineering.',
+            'Maintaining reliable monitoring workflows for commercial & industrial stakeholders.',
+            'Strong practical understanding of networking in client-server environments.'
+          ],
+          pills: ['PAS-SA', 'SCADA Systems', 'Industrial Software', 'Commercial Monitoring', 'Networking']
+        }
+      ];
+
+      const timelineContainer = document.getElementById('experience-timeline');
+      if (timelineContainer) {
+        timelineContainer.innerHTML = experienceMilestones
+          .map(
+            (exp) => `
+              <article
+                class="tilt-card bento-card p-6 cursor-pointer group"
+                data-modal-type="experience"
+                data-modal-id="${exp.id}"
+                tabindex="0"
+                role="button"
+                aria-label="View career milestone: ${exp.role}"
+              >
+                <div class="bento-content flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-2">
+                  <div>
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-cyanGlow">${exp.company}</span>
+                    <h3 class="text-lg font-semibold text-white group-hover:text-cyanGlow transition-colors mt-0.5">${exp.role}</h3>
+                  </div>
+                  <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-void border border-white/10 text-slate-400 shrink-0 self-start">
+                    ${exp.period}
+                  </span>
+                </div>
+                <div class="bento-content">
+                  <p class="text-sm text-slate-400 leading-relaxed mb-3">${exp.shortDesc}</p>
+                  <span class="font-mono text-xs text-cyanGlow inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                    View Summary →
+                  </span>
                 </div>
               </article>
             `
@@ -1012,7 +1353,198 @@
       }
 
       /* ----------------------------------------------------------
-         2. MOUSE-REACTIVE 3D HERO (RAF SPRING LERP)
+         5. SHARED-ELEMENT FLIP MODAL + BENTO SPOTLIGHT + MAGNETIC
+      ---------------------------------------------------------- */
+      let bentoCards = [];
+      const modalRoot = document.getElementById('detail-modal-root');
+      const modalBackdrop = document.getElementById('detail-modal-backdrop');
+      const modalPanel = document.getElementById('detail-modal-panel');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      let lastTriggerCard = null;
+
+      function openDetailModal(type, id, sourceEl) {
+        let data = null;
+        if (type === 'skill') {
+          const s = skillDomains.find((d) => d.id === id);
+          if (s) {
+            data = {
+              tag: s.tag,
+              title: s.title,
+              summary: s.modalSummary,
+              col1Title: s.col1Title,
+              col2Title: s.col2Title,
+              col1Points: s.col1Points,
+              col2Points: s.col2Points,
+              pillsTitle: 'Tools & Skills',
+              pills: s.tools
+            };
+          }
+        } else if (type === 'experience') {
+          const e = experienceMilestones.find((m) => m.id === id);
+          if (e) {
+            data = {
+              tag: e.modalTag,
+              title: e.modalTitle,
+              summary: e.modalSummary,
+              col1Title: e.col1Title,
+              col2Title: e.col2Title,
+              col1Points: e.col1Points,
+              col2Points: e.col2Points,
+              pillsTitle: 'Role Scope',
+              pills: e.pills
+            };
+          }
+        }
+
+        if (!data || !modalRoot) return;
+        lastTriggerCard = sourceEl;
+
+        document.getElementById('modal-tag').textContent = data.tag;
+        document.getElementById('modal-title').textContent = data.title;
+        document.getElementById('modal-summary').textContent = data.summary;
+        document.getElementById('modal-col1-title').textContent = data.col1Title;
+        document.getElementById('modal-col2-title').textContent = data.col2Title;
+        document.getElementById('modal-pills-title').textContent = data.pillsTitle;
+
+        document.getElementById('modal-col1-list').innerHTML = data.col1Points
+          .map((item) => `<li class="flex gap-2"><span class="text-cyanGlow">•</span><span>${item}</span></li>`)
+          .join('');
+        document.getElementById('modal-col2-list').innerHTML = data.col2Points
+          .map((item) => `<li class="flex gap-2"><span class="text-violetGlow">•</span><span>${item}</span></li>`)
+          .join('');
+        document.getElementById('modal-pills').innerHTML = data.pills
+          .map((p) => `<span class="px-2.5 py-1 rounded-md bg-void border border-white/10 font-mono text-xs text-slate-200">${p}</span>`)
+          .join('');
+
+        modalRoot.classList.remove('hidden');
+        modalRoot.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+
+        if (!prefersReducedMotion && sourceEl) {
+          const first = sourceEl.getBoundingClientRect();
+          modalPanel.style.transition = 'none';
+          modalPanel.style.opacity = '0';
+          const last = modalPanel.getBoundingClientRect();
+
+          const dx = first.left + first.width / 2 - (last.left + last.width / 2);
+          const dy = first.top + first.height / 2 - (last.top + last.height / 2);
+          const sx = Math.max(0.25, first.width / last.width);
+          const sy = Math.max(0.25, first.height / last.height);
+
+          modalPanel.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+          void modalPanel.offsetWidth;
+
+          requestAnimationFrame(() => {
+            modalBackdrop.classList.remove('opacity-0');
+            modalPanel.style.transition = 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease';
+            modalPanel.style.opacity = '1';
+            modalPanel.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
+          });
+        } else {
+          modalBackdrop.classList.remove('opacity-0');
+          modalPanel.style.opacity = '1';
+          modalPanel.style.transform = 'none';
+        }
+
+        closeModalBtn.focus();
+      }
+
+      function closeDetailModal() {
+        if (!modalRoot || modalRoot.classList.contains('hidden')) return;
+        modalBackdrop.classList.add('opacity-0');
+
+        if (!prefersReducedMotion && lastTriggerCard) {
+          const first = lastTriggerCard.getBoundingClientRect();
+          const last = modalPanel.getBoundingClientRect();
+          const dx = first.left + first.width / 2 - (last.left + last.width / 2);
+          const dy = first.top + first.height / 2 - (last.top + last.height / 2);
+          const sx = Math.max(0.25, first.width / last.width);
+          const sy = Math.max(0.25, first.height / last.height);
+
+          modalPanel.style.transition = 'transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.22s ease';
+          modalPanel.style.opacity = '0';
+          modalPanel.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+          setTimeout(finalizeClose, 280);
+        } else {
+          finalizeClose();
+        }
+      }
+
+      function finalizeClose() {
+        modalRoot.classList.add('hidden');
+        modalRoot.classList.remove('flex');
+        document.body.style.overflow = '';
+        if (lastTriggerCard) lastTriggerCard.focus();
+      }
+
+      closeModalBtn.addEventListener('click', closeDetailModal);
+      modalBackdrop.addEventListener('click', closeDetailModal);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeDetailModal();
+      });
+
+      function refreshInteractiveCards() {
+        bentoCards = Array.from(document.querySelectorAll('.bento-card'));
+
+        document.querySelectorAll('[data-modal-id]').forEach((card) => {
+          if (card.dataset.bound === 'true') return;
+          card.dataset.bound = 'true';
+
+          card.addEventListener('click', () => {
+            openDetailModal(card.dataset.modalType, card.dataset.modalId, card);
+          });
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openDetailModal(card.dataset.modalType, card.dataset.modalId, card);
+            }
+          });
+
+          if (!prefersReducedMotion && !isTouchDevice) {
+            card.addEventListener('pointermove', (e) => {
+              const r = card.getBoundingClientRect();
+              const nx = (e.clientX - r.left) / r.width - 0.5;
+              const ny = (e.clientY - r.top) / r.height - 0.5;
+              card.style.transform = `perspective(900px) rotateX(${(-ny * 5).toFixed(2)}deg) rotateY(${(nx * 5).toFixed(2)}deg) translateY(-2px)`;
+            });
+            card.addEventListener('pointerleave', () => {
+              card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)';
+            });
+          }
+        });
+      }
+
+      if (!isTouchDevice) {
+        let pointerX = -999;
+        let pointerY = -999;
+        let spotlightRaf = false;
+
+        function updateSpotlight() {
+          spotlightRaf = false;
+          for (let i = 0; i < bentoCards.length; i++) {
+            const card = bentoCards[i];
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${(pointerX - rect.left).toFixed(1)}px`);
+            card.style.setProperty('--mouse-y', `${(pointerY - rect.top).toFixed(1)}px`);
+          }
+        }
+
+        window.addEventListener(
+          'pointermove',
+          (e) => {
+            pointerX = e.clientX;
+            pointerY = e.clientY;
+            if (!spotlightRaf) {
+              spotlightRaf = true;
+              requestAnimationFrame(updateSpotlight);
+            }
+          },
+          { passive: true }
+        );
+      }
+
+      /* ----------------------------------------------------------
+         6. MOUSE-REACTIVE 3D HERO & MAGNETIC BUTTONS
       ---------------------------------------------------------- */
       const heroStage = document.getElementById('hero-3d-stage');
       const heroReadout = document.getElementById('hero-tilt-readout');
@@ -1059,45 +1591,9 @@
         heroStage.style.transform = `rotateX(${currentRx}deg) rotateY(${currentRy}deg)`;
       }
 
-      /* ----------------------------------------------------------
-         3. BENTO SPOTLIGHT (--mouse-x, --mouse-y) THROTTLED VIA RAF
-      ---------------------------------------------------------- */
-      const bentoCards = Array.from(document.querySelectorAll('.bento-card'));
-      if (bentoCards.length && !isTouchDevice) {
-        let pointerX = -999;
-        let pointerY = -999;
-        let spotlightRaf = false;
-
-        function updateSpotlight() {
-          spotlightRaf = false;
-          for (let i = 0; i < bentoCards.length; i++) {
-            const card = bentoCards[i];
-            const rect = card.getBoundingClientRect();
-            card.style.setProperty('--mouse-x', `${(pointerX - rect.left).toFixed(1)}px`);
-            card.style.setProperty('--mouse-y', `${(pointerY - rect.top).toFixed(1)}px`);
-          }
-        }
-
-        window.addEventListener(
-          'pointermove',
-          (e) => {
-            pointerX = e.clientX;
-            pointerY = e.clientY;
-            if (!spotlightRaf) {
-              spotlightRaf = true;
-              requestAnimationFrame(updateSpotlight);
-            }
-          },
-          { passive: true }
-        );
-      }
-
-      /* ----------------------------------------------------------
-         4. MAGNETIC CTA HOVER & SPRING TILT PROJECT CARDS
-      ---------------------------------------------------------- */
       if (!prefersReducedMotion && !isTouchDevice) {
         document.querySelectorAll('.magnetic-btn').forEach((btn) => {
-          const strength = parseFloat(btn.dataset.magnetic || '0.25');
+          const strength = parseFloat(btn.dataset.magnetic || '0.24');
           btn.addEventListener('pointermove', (e) => {
             const r = btn.getBoundingClientRect();
             const dx = (e.clientX - (r.left + r.width / 2)) * strength;
@@ -1108,343 +1604,73 @@
             btn.style.transform = 'translate3d(0, 0, 0)';
           });
         });
-
-        document.querySelectorAll('.tilt-card').forEach((card) => {
-          card.addEventListener('pointermove', (e) => {
-            const r = card.getBoundingClientRect();
-            const nx = (e.clientX - r.left) / r.width - 0.5;
-            const ny = (e.clientY - r.top) / r.height - 0.5;
-            card.style.transform = `perspective(900px) rotateX(${(-ny * 6).toFixed(2)}deg) rotateY(${(nx * 6).toFixed(2)}deg) translateY(-2px)`;
-          });
-          card.addEventListener('pointerleave', () => {
-            card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)';
-          });
-        });
       }
 
       /* ----------------------------------------------------------
-         5. SHARED-ELEMENT (FLIP) PROJECT MODAL EXPANSION
+         7. CONTACT FORM HANDLER & PRINT CV
       ---------------------------------------------------------- */
-      const modalRoot = document.getElementById('project-modal-root');
-      const modalBackdrop = document.getElementById('project-modal-backdrop');
-      const modalPanel = document.getElementById('project-modal-panel');
-      const closeModalBtn = document.getElementById('close-modal-btn');
-      let lastTriggerCard = null;
+      const contactForm = document.getElementById('contact-form');
+      const copyBriefBtn = document.getElementById('copy-brief-btn');
+      const contactStatus = document.getElementById('contact-status-msg');
 
-      function openProjectModal(projectId, sourceEl) {
-        const proj = PROFILE_DATA.projects.find((p) => p.id === projectId);
-        if (!proj || !modalRoot) return;
-        lastTriggerCard = sourceEl;
-
-        document.getElementById('modal-tag').textContent = proj.tag;
-        document.getElementById('modal-title').textContent = proj.title;
-        document.getElementById('modal-summary').textContent = proj.summary;
-        document.getElementById('modal-backend-list').innerHTML = proj.backendPoints
-          .map((item) => `<li class="flex gap-2"><span class="text-cyanGlow">•</span><span>${item}</span></li>`)
-          .join('');
-        document.getElementById('modal-frontend-list').innerHTML = proj.frontendPoints
-          .map((item) => `<li class="flex gap-2"><span class="text-violetGlow">•</span><span>${item}</span></li>`)
-          .join('');
-        document.getElementById('modal-stack').innerHTML = proj.stack
-          .map((s) => `<span class="px-2.5 py-1 rounded-md bg-void border border-white/10 font-mono text-xs text-slate-200">${s}</span>`)
-          .join('');
-
-        modalRoot.classList.remove('hidden');
-        modalRoot.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-
-        if (!prefersReducedMotion && sourceEl) {
-          const first = sourceEl.getBoundingClientRect();
-          modalPanel.style.transition = 'none';
-          modalPanel.style.opacity = '0';
-          const last = modalPanel.getBoundingClientRect();
-
-          const dx = first.left + first.width / 2 - (last.left + last.width / 2);
-          const dy = first.top + first.height / 2 - (last.top + last.height / 2);
-          const sx = Math.max(0.25, first.width / last.width);
-          const sy = Math.max(0.25, first.height / last.height);
-
-          modalPanel.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
-          void modalPanel.offsetWidth; // Force layout before FLIP play
-
-          requestAnimationFrame(() => {
-            modalBackdrop.classList.remove('opacity-0');
-            modalPanel.style.transition = 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease';
-            modalPanel.style.opacity = '1';
-            modalPanel.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
-          });
-        } else {
-          modalBackdrop.classList.remove('opacity-0');
-          modalPanel.style.opacity = '1';
-          modalPanel.style.transform = 'none';
-        }
-
-        closeModalBtn.focus();
+      function getFormattedInquiry() {
+        const sender = document.getElementById('contact-name').value.trim();
+        const type = inquirySelect.value;
+        const msg = briefTextarea.value.trim();
+        return sender
+          ? `Name: ${sender}\nInquiry: ${type}\n\n${msg}`
+          : `Inquiry: ${type}\n\n${msg}`;
       }
 
-      function closeProjectModal() {
-        if (!modalRoot || modalRoot.classList.contains('hidden')) return;
-        modalBackdrop.classList.add('opacity-0');
-
-        if (!prefersReducedMotion && lastTriggerCard) {
-          const first = lastTriggerCard.getBoundingClientRect();
-          const last = modalPanel.getBoundingClientRect();
-          const dx = first.left + first.width / 2 - (last.left + last.width / 2);
-          const dy = first.top + first.height / 2 - (last.top + last.height / 2);
-          const sx = Math.max(0.25, first.width / last.width);
-          const sy = Math.max(0.25, first.height / last.height);
-
-          modalPanel.style.transition = 'transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.22s ease';
-          modalPanel.style.opacity = '0';
-          modalPanel.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
-          setTimeout(finalizeClose, 280);
-        } else {
-          finalizeClose();
-        }
+      if (inquirySelect && briefTextarea) {
+        inquirySelect.addEventListener('change', () => {
+          briefTextarea.value = `Hi Rohan, I came across your portfolio and would like to connect regarding: ${inquirySelect.value}.\n\nDetails / requirements:\n`;
+        });
       }
 
-      function finalizeClose() {
-        modalRoot.classList.add('hidden');
-        modalRoot.classList.remove('flex');
-        document.body.style.overflow = '';
-        if (lastTriggerCard) lastTriggerCard.focus();
-      }
-
-      document.querySelectorAll('[data-project-id]').forEach((card) => {
-        card.addEventListener('click', () => openProjectModal(card.dataset.projectId, card));
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openProjectModal(card.dataset.projectId, card);
+      if (copyBriefBtn) {
+        copyBriefBtn.addEventListener('click', async () => {
+          if (!navigator.clipboard) return;
+          try {
+            await navigator.clipboard.writeText(getFormattedInquiry());
+            copyBriefBtn.textContent = 'Copied ✓';
+            contactStatus.textContent = 'Inquiry copied to clipboard — paste directly into a LinkedIn message.';
+            contactStatus.classList.remove('hidden');
+            setTimeout(() => {
+              copyBriefBtn.textContent = 'Copy Message for LinkedIn';
+            }, 2200);
+          } catch (_) {
+            copyBriefBtn.textContent = 'Select & Copy';
           }
         });
-      });
-
-      closeModalBtn.addEventListener('click', closeProjectModal);
-      modalBackdrop.addEventListener('click', closeProjectModal);
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeProjectModal();
-      });
-
-      /* ----------------------------------------------------------
-         6. INTERACTIVE ASP.NET CORE API & NODE SIMULATOR
-      ---------------------------------------------------------- */
-      const simEndpoints = {
-        epc: {
-          status: 'HTTP 200 OK',
-          cacheLatency: '3.4 ms · X-Cache: HIT (Redis)',
-          dbLatency: '19.2 ms · X-Cache: MISS (SQL Query)',
-          payload: (cached) => ({
-            endpoint: 'GET /api/epc/rating/842',
-            runtime: '.NET 8 Minimal API',
-            cacheHit: cached,
-            certificate: {
-              buildingId: 'SANDTON-COM-842',
-              grade: 'B',
-              kwhPerSqmYear: 148.4,
-              status: 'SANAS_VERIFIED',
-              generatedAtUtc: '2026-12-10T20:55:12Z'
-            }
-          })
-        },
-        telemetry: {
-          status: 'HTTP 202 Accepted',
-          cacheLatency: '4.1 ms · Channel<TelemetryFrame> Queued',
-          dbLatency: '4.1 ms · Channel<TelemetryFrame> Queued',
-          payload: () => ({
-            endpoint: 'POST /api/telemetry/batch',
-            worker: 'IngestionWorker : BackgroundService',
-            framesEnqueued: 128,
-            batchSpanAllocations: '0 bytes',
-            pipelineState: 'HEALTHY',
-            downstreamSocketPush: 'SignalR // 60fps'
-          })
-        },
-        grid: {
-          status: 'HTTP 200 OK',
-          cacheLatency: '5.6 ms · X-Cache: HIT (Redis)',
-          dbLatency: '42.8 ms · Scenario Solved & Cached',
-          payload: (cached) => ({
-            endpoint: 'GET /api/energy/dispatch',
-            cacheHit: cached,
-            networkNodes: 24,
-            peakReserveMarginPct: 18.4,
-            dispatchMix: { solarMw: 142.5, storageMw: 48.0, gridImportMw: 61.2 }
-          })
-        }
-      };
-
-      let activeEndpoint = 'epc';
-      const cacheToggle = document.getElementById('sim-cache-toggle');
-
-      function runApiSimulation(key) {
-        activeEndpoint = key;
-        const spec = simEndpoints[key];
-        const cached = cacheToggle ? cacheToggle.checked : true;
-
-        document.querySelectorAll('.api-btn').forEach((b) => {
-          const isActive = b.dataset.endpoint === key;
-          b.className = `api-btn text-left p-3 rounded-xl border transition-all font-mono ${
-            isActive
-              ? 'bg-void border-cyanGlow/60 shadow-lg shadow-cyanGlow/10'
-              : 'bg-void/60 border-white/10 hover:border-white/25'
-          }`;
-        });
-
-        document.getElementById('sim-status-badge').textContent = spec.status;
-        document.getElementById('sim-latency-badge').textContent = cached ? spec.cacheLatency : spec.dbLatency;
-        document.getElementById('sim-response-output').textContent = JSON.stringify(spec.payload(cached), null, 2);
-
-        // Animate active SVG edges
-        const edges = ['edge-ui-api', 'edge-api-svc', 'edge-svc-cache', 'edge-svc-db'];
-        edges.forEach((id) => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          el.classList.remove('flow-active');
-          el.setAttribute('stroke', '#334155');
-        });
-
-        ['edge-ui-api', 'edge-api-svc'].forEach((id) => {
-          const el = document.getElementById(id);
-          el.setAttribute('stroke', '#38BDF8');
-          el.classList.add('flow-active');
-        });
-
-        const targetEdge = key === 'telemetry' || !cached ? 'edge-svc-db' : 'edge-svc-cache';
-        const targetColor = targetEdge === 'edge-svc-cache' ? '#10B981' : '#A78BFA';
-        const branchEl = document.getElementById(targetEdge);
-        branchEl.setAttribute('stroke', targetColor);
-        branchEl.classList.add('flow-active');
       }
 
-      document.querySelectorAll('.api-btn').forEach((btn) => {
-        btn.addEventListener('click', () => runApiSimulation(btn.dataset.endpoint));
-      });
-      if (cacheToggle) {
-        cacheToggle.addEventListener('change', () => runApiSimulation(activeEndpoint));
-      }
-      runApiSimulation('epc');
-
-      /* ----------------------------------------------------------
-         7. INTERACTIVE CLI COMMAND TERMINAL
-      ---------------------------------------------------------- */
-      const cliOutput = document.getElementById('cli-output');
-      const cliForm = document.getElementById('cli-form');
-      const cliInput = document.getElementById('cli-input');
-      const cliHistory = [];
-      let historyIdx = -1;
-
-      function appendCliLine(html) {
-        const div = document.createElement('div');
-        div.innerHTML = html;
-        cliOutput.appendChild(div);
-        cliOutput.scrollTop = cliOutput.scrollHeight;
-      }
-
-      const cliCommands = {
-        help: () => `
-          <p class="text-cyanGlow">Available commands:</p>
-          <p class="text-slate-300 mt-1">
-            <span class="text-white">whoami</span>     — Engineer summary &amp; positioning<br/>
-            <span class="text-white">skills</span>     — C#/.NET backend + TypeScript/UI stack<br/>
-            <span class="text-white">experience</span> — Work history &amp; domain context<br/>
-            <span class="text-white">projects</span>   — Core production systems<br/>
-            <span class="text-white">contact</span>    — LinkedIn &amp; CV export options<br/>
-            <span class="text-white">clear</span>      — Reset terminal buffer
-          </p>`,
-        whoami: () => `
-          <p><span class="text-white font-semibold">Rohan Udith</span> — Backend Developer (C# / .NET) &amp; Frontend Engineer</p>
-          <p class="text-slate-400 mt-1">Specializing in clean ASP.NET Core APIs, async industrial telemetry pipelines, and high-frame-rate modern web interfaces.</p>`,
-        skills: () => `
-          <p class="text-violetGlow">[Backend / C#]</p>
-          <p class="text-slate-300">${PROFILE_DATA.backendSkills.join(' · ')}</p>
-          <p class="text-cyanGlow mt-2">[Frontend / UI]</p>
-          <p class="text-slate-300">${PROFILE_DATA.frontendSkills.join(' · ')}</p>`,
-        experience: () => `
-          <p class="text-emeraldGlow">Software Developer @ PAS Automation Services (PAS-SA)</p>
-          <p class="text-slate-300 mt-1">• eazyEPC enterprise energy performance platform workflows &amp; APIs</p>
-          <p class="text-slate-300">• SCADA &amp; industrial telemetry integration (Rapid SCADA)</p>
-          <p class="text-slate-300">• Energy modelling ecosystem collaboration (PyPSA Meets Earth Lab)</p>`,
-        projects: () =>
-          PROFILE_DATA.projects
-            .map((p, i) => `<p><span class="text-cyanGlow">[0${i + 1}]</span> <span class="text-white">${p.title}</span> <span class="text-slate-500">(${p.metric})</span></p>`)
-            .join(''),
-        contact: () => `
-          <p>LinkedIn: <a href="${PROFILE_DATA.linkedin}" target="_blank" rel="noopener noreferrer" class="text-cyanGlow underline">${PROFILE_DATA.linkedin}</a></p>
-          <p class="text-slate-400 mt-1">Tip: Use the "Download CV" button in the header to export a clean print-ready PDF.</p>`
-      };
-
-      function executeCli(raw) {
-        const cmd = raw.trim().toLowerCase();
-        if (!cmd) return;
-        cliHistory.unshift(cmd);
-        historyIdx = -1;
-
-        appendCliLine(`<div class="text-slate-500"><span class="text-emeraldGlow">rohan@dev:~$</span> ${raw.replace(/</g, '&lt;')}</div>`);
-
-        if (cmd === 'clear') {
-          cliOutput.innerHTML = '';
-          return;
-        }
-        if (cliCommands[cmd]) {
-          appendCliLine(`<div class="pl-2 border-l border-white/10">${cliCommands[cmd]()}</div>`);
-        } else {
-          appendCliLine(`<p class="text-rose-400">Command not found: '${cmd}'. Type <span class="text-white">help</span> for valid commands.</p>`);
-        }
-      }
-
-      // Boot terminal message
-      appendCliLine(`<p class="text-slate-400">Rohan Udith Interactive CV Shell v2.6 — type <span class="text-cyanGlow">help</span> or click a chip above.</p>`);
-      executeCli('whoami');
-
-      cliForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        executeCli(cliInput.value);
-        cliInput.value = '';
-      });
-
-      cliInput.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowUp' && cliHistory.length) {
+      if (contactForm) {
+        contactForm.addEventListener('submit', async (e) => {
           e.preventDefault();
-          historyIdx = Math.min(cliHistory.length - 1, historyIdx + 1);
-          cliInput.value = cliHistory[historyIdx];
-        } else if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          historyIdx = Math.max(-1, historyIdx - 1);
-          cliInput.value = historyIdx === -1 ? '' : cliHistory[historyIdx];
-        }
-      });
-
-      document.querySelectorAll('.cli-chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          executeCli(chip.dataset.cliCmd);
-          cliInput.focus();
+          if (navigator.clipboard) {
+            try {
+              await navigator.clipboard.writeText(getFormattedInquiry());
+            } catch (_) {}
+          }
+          contactStatus.textContent = 'Your inquiry has been copied to your clipboard and LinkedIn is opening in a new tab.';
+          contactStatus.classList.remove('hidden');
+          window.open(LINKEDIN_URL, '_blank', 'noopener,noreferrer');
         });
-      });
+      }
 
-      /* ----------------------------------------------------------
-         8. PRINTABLE PDF CV & JSON RESUME EXPORT
-      ---------------------------------------------------------- */
-      ['nav-print-cv', 'hero-download-cv', 'footer-print-cv'].forEach((id) => {
+      ['nav-print-cv', 'footer-print-cv'].forEach((id) => {
         const btn = document.getElementById(id);
         if (btn) btn.addEventListener('click', () => window.print());
       });
 
-      const copyJsonBtn = document.getElementById('copy-json-cv-btn');
-      const copyJsonLabel = document.getElementById('copy-json-label');
-      if (copyJsonBtn && navigator.clipboard) {
-        copyJsonBtn.addEventListener('click', async () => {
-          try {
-            await navigator.clipboard.writeText(JSON.stringify(PROFILE_DATA, null, 2));
-            copyJsonLabel.textContent = 'Copied JSON ✓';
-            setTimeout(() => {
-              copyJsonLabel.textContent = 'Copy JSON Resume';
-            }, 2000);
-          } catch (_) {
-            copyJsonLabel.textContent = 'Clipboard blocked';
-          }
-        });
-      }
+      /* ----------------------------------------------------------
+         8. INITIALIZE PAGE
+      ---------------------------------------------------------- */
+      renderOfferingSelector();
+      renderSkillFilterPills();
+      renderSkillsGrid();
+      refreshInteractiveCards();
     })();
   </script>
 </body>
